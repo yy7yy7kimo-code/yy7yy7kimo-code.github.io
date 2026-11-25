@@ -235,3 +235,12 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 /* 白底商品照融進烘焙紙底色 */
 .occ-img,.jt img,.prod-img img,.gift img,.pd-gal img,.post-photo img{background:var(--paper-2)}
 .occ-img img,.jt img,.prod-img img,.gift img,.pd-gal img,.post-photo img{mix-blend-mode:multiply}
+/* v5 SEO：首頁 h1 內的小標、影片、更多連結 */
+.hero h1 .hero-place{display:block;font-family:var(--sans);font-weight:400;font-size:15px;line-height:1.6;letter-spacing:0;margin-bottom:18px}
+.more-link{margin-top:32px}
+.pd-video{padding:56px 24px 0;max-width:1120px}
+.pd-video video{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:9/16;border-radius:8px;background:var(--paper-2)}
+.pd-video .small{max-width:520px;margin-top:12px}
+.post-body a{color:var(--rose);text-underline-offset:4px}
+@media (max-width:720px){.pd-video{padding-left:16px;padding-right:16px}}
+.journal-teaser+.journal-teaser,.pd-video+.journal-teaser,.post+.journal-teaser{margin-top:48px}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yy7yy7kimo-code.github.io/xiaoxiaohua/sitemap.xml

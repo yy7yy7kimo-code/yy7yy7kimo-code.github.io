@@ -28,7 +28,11 @@ PRODUCTS = [
        options=[("10 入粉色提盒", 390, sp(51524156)), ("12 入禮盒", 499, sp(134073)),
                 ("24 入豪華提盒", 999, sp(51524156)), ("單顆獨立包裝", 39, sp(1665727))],
        keep="收到後請放在陰涼乾燥處，避免陽光直射，並盡早享用。實際保存期限以包裝標示為準。",
-       good_for="拜訪長輩、節日送禮、彌月、企業贈禮"),
+       good_for="拜訪長輩、節日送禮、彌月、企業贈禮",
+       seo_title="夏威夷豆塔禮盒｜台中手工伴手禮 10入・12入・24入",
+       seo_desc="台中手工夏威夷豆塔，整顆夏威夷豆鋪滿酥脆塔皮、焦糖蔓越莓內餡，單顆約 30 克。10 入提盒 NT$390、12 入禮盒 NT$499、24 入豪華提盒 NT$999，送禮不用另外包裝，蝦皮下單 3 天內出貨。",
+       video=dict(src="media/tart-cafe.mp4", poster="tart-video-poster.jpg", name="小小花夏威夷豆塔：一顆一顆手工排上夏威夷豆",
+                  desc="小小花手工烘焙坊的夏威夷豆塔，酥脆塔皮上一顆一顆排上整顆夏威夷豆，每天現烤、每日限量。", date="2026-11-13", dur="PT14S")),
   dict(slug="nougat-cracker", name="蔥軋餅（牛軋餅）", tagline="蔥香餅皮夾 Q 軟牛軋",
        img="nougat.jpg", gallery=["nougat-close.jpg", "nougat-box.jpg"],
        intro="鹹香的蔥餅皮，夾進軟 Q 的牛軋糖，甜鹹剛好，一片接一片。每片單獨密封，再用紙盒排好。",
@@ -37,21 +41,27 @@ PRODUCTS = [
                "成份：麵粉、奶油、海藻糖、奶粉、蛋白霜、麥芽糖、蔥。"],
        options=[("16 片", 192, sp(2547801)), ("24 片", 288, sp(2547801)), ("40 片禮盒附提袋", 480, sp(2547801))],
        keep="保存期限 15 天。收到後請放在陰涼乾燥處，開封後盡快食用。",
-       good_for="辦公室分享、團購、拜訪親友"),
+       good_for="辦公室分享、團購、拜訪親友",
+       seo_title="蔥軋餅（牛軋餅）｜單片密封 16・24・40 片",
+       seo_desc="蔥軋餅（牛軋餅）：鹹香蔥餅皮夾 Q 軟牛軋糖，甜鹹剛好、單片密封。16 片 NT$192、24 片 NT$288、40 片禮盒附提袋 NT$480，保存期限 15 天。台中手工現烤，蝦皮下單 3 天內出貨。"),
   dict(slug="almond-boat", name="杏仁船餅", tagline="焦糖杏仁片鋪滿小船",
        img="almond-photo.jpg", gallery=["almond.jpg"],
        intro="船型的餅乾底，鋪上滿滿焦糖杏仁片，烤到香脆。單片獨立包裝，配一杯熱茶剛好。",
        detail=["單片獨立包裝，方便分送。", "適合下午茶、茶點盤與團購點心。"],
        options=[("單片", 18, sp(1138396690))],
        keep="收到後請放在陰涼乾燥處，開封後盡快食用。實際保存期限以包裝標示為準。",
-       good_for="下午茶、團購分送"),
+       good_for="下午茶、團購分送",
+       seo_title="杏仁船餅｜焦糖杏仁片・單片包裝",
+       seo_desc="杏仁船餅：船型餅乾底鋪滿焦糖杏仁片，烤到香脆，單片獨立包裝 NT$18。適合下午茶、團購分送。台中手工現烤，蝦皮下單 3 天內出貨。"),
   dict(slug="salted-nougat", name="鹽牛軋餅", tagline="帶一點鹽香的牛軋夾心",
        img="salt-nougat.jpg", gallery=[],
        intro="酥香餅乾夾入牛軋糖，帶一點鹽香，不會太甜。單片獨立包裝。",
        detail=["單片獨立包裝。", "想一次嚐多種口味，可以和杏仁船餅、單顆豆塔一起搭配。"],
        options=[("單片", 12, sp(1005122348))],
        keep="收到後請放在陰涼乾燥處，開封後盡快食用。實際保存期限以包裝標示為準。",
-       good_for="婚禮小物、團購分送"),
+       good_for="婚禮小物、團購分送",
+       seo_title="鹽牛軋餅｜單片包裝・婚禮小物與團購",
+       seo_desc="鹽牛軋餅：酥香餅乾夾牛軋糖，帶一點鹽香不會太甜，單片獨立包裝 NT$12。適合婚禮小物、團購分送。台中手工現烤，蝦皮下單 3 天內出貨。"),
 ]
 
 FAQ = [
@@ -143,9 +153,11 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "4"
+CSS_V = "5"
 
-def head(title, desc, path, extra_ld=None, og_img="og.jpg"):
+SITE_UPDATED = "2026-11-25"   # 改動全站版型或商品資料時更新這個日期（sitemap 用）
+
+def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", published=None, modified=None):
     url = f"{SITE}/{'' if path=='index.html' else path}"
     ld = ""
     if extra_ld:
@@ -159,14 +171,18 @@ def head(title, desc, path, extra_ld=None, og_img="og.jpg"):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="小小花手工烘焙坊">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/images/{og_img}">
+<meta property="og:image:alt" content="{title}">{f"""
+<meta property="article:published_time" content="{published}">
+<meta property="article:modified_time" content="{modified or published}">""" if published else ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2A3530">
 <link rel="icon" href="{pre}images/logo.jpg">
@@ -278,18 +294,23 @@ def menu_board(pre, heading_level="h2"):
 
 pages = {}
 
+SHORT = {"macadamia-tart": "夏威夷豆塔", "nougat-cracker": "蔥軋餅", "almond-boat": "杏仁船餅", "salted-nougat": "鹽牛軋餅"}
+def body_text(a): return "".join(v if isinstance(v, str) else "".join(v) for _, v in a["body"])
+def mentions(a): return [p for p in PRODUCTS if SHORT[p["slug"]] in body_text(a) or SHORT[p["slug"]] in a["title"]]
+def card(href, img, title, desc):
+    return f'<a class="jt" href="{href}"><img src="{img}" alt="" loading="lazy" width="600" height="600"><span class="jt-title">{title}</span><span class="jt-desc">{desc}</span></a>'
+
 # ---------------- 首頁 ----------------
 pre = ""
 home = head("小小花手工烘焙坊｜台中伴手禮・夏威夷豆塔・蔥軋餅（牛軋餅）",
             "台中的手工烘焙坊，每天手工現烤、每日限量。夏威夷豆塔禮盒、蔥軋餅（牛軋餅）、杏仁船餅，送長輩、辦公室分享、企業贈禮都適合。網路販售，蝦皮下單 3 天內出貨。",
-            "index.html", graph(BRAND_LD, {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "小小花手工烘焙坊", "inLanguage": "zh-Hant-TW", "publisher": {"@id": f"{SITE}/#brand"}}, faq_ld(FAQ[:3])))
+            "index.html", graph(BRAND_LD, {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "小小花手工烘焙坊", "inLanguage": "zh-Hant-TW", "publisher": {"@id": f"{SITE}/#brand"}}))
 home += header("index.html")
 home += f"""
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-place">台中的手工烘焙坊</p>
-      <h1>今天的豆塔，<br>剛出爐。</h1>
+      <h1><span class="hero-place">台中手工烘焙坊・夏威夷豆塔與蔥軋餅</span>今天的豆塔，<br>剛出爐。</h1>
       <p class="hero-lead">整顆夏威夷豆排上酥脆塔皮，蔥香餅皮夾著 Q 軟牛軋。小小花每天手工現烤，烤多少、賣多少。</p>
       <div class="hero-cta">
         <a class="btn" href="{SHOP}" rel="noopener">到蝦皮選購</a>
@@ -359,7 +380,8 @@ home += f"""
       <span class="jt-title">{a['title']}</span>
       <span class="jt-desc">{a['desc']}</span>
     </a>
-""" for a in ARTICLES) + """  </div>
+""" for a in ARTICLES[:4]) + """  </div>
+  <p class="more-link"><a class="text-link" href="journal.html">看全部文章</a></p>
 </section>
 """
 home += footer("index.html")
@@ -367,7 +389,7 @@ pages["index.html"] = home
 
 # ---------------- 今日出爐（商品總覽） ----------------
 pre = ""
-mp = head("今日出爐｜小小花手工烘焙坊 商品與價格",
+mp = head("商品與價格｜夏威夷豆塔・蔥軋餅・杏仁船餅｜小小花手工烘焙坊",
           "小小花手工烘焙坊全部商品：夏威夷豆塔（10入、12入、24入、單顆）、蔥軋餅（16、24、40片）、杏仁船餅、鹽牛軋餅。價格與蝦皮購買連結。",
           "menu.html", graph(BRAND_LD, {"@type": "ItemList", "name": "小小花手工烘焙坊 商品",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": product_ld(p)} for i, p in enumerate(PRODUCTS)]},
@@ -401,9 +423,12 @@ pages["menu.html"] = mp
 # ---------------- 商品頁 ----------------
 for p in PRODUCTS:
     path = f"products/{p['slug']}.html"; pre = "../"
-    h = head(f"{p['name']}｜{p['tagline']}｜小小花手工烘焙坊（台中）",
-             f"{p['name']}：{p['intro'][:70]}價格 {price_txt(p)}，蝦皮下單 3 天內出貨。",
-             path, graph(product_ld(p), crumbs_ld([("首頁", ""), ("今日出爐", "menu.html"), (p['name'], path)])), og_img=p['img'])
+    v = p.get("video")
+    v_ld = [{"@type": "VideoObject", "name": v["name"], "description": v["desc"], "uploadDate": v["date"] + "T09:00:00+08:00",
+             "duration": v["dur"], "thumbnailUrl": f"{SITE}/images/{v['poster']}", "contentUrl": f"{SITE}/{v['src']}",
+             "embedUrl": f"{SITE}/{path}"}] if v else []
+    h = head(f"{p['seo_title']}｜小小花手工烘焙坊", p["seo_desc"],
+             path, graph(product_ld(p), crumbs_ld([("首頁", ""), ("今日出爐", "menu.html"), (p['name'], path)]), *v_ld), og_img=p['img'])
     h += header(path)
     gal = "".join(f'<img src="../images/{g}" alt="{p["name"]}" loading="lazy" width="600" height="600">' for g in p["gallery"])
     opts = "".join(f'<li><span class="m-opt">{n}</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">NT${pr}</span><a class="btn btn-sm" href="{u}" rel="noopener">購買</a></li>' for n, pr, u in p["options"])
@@ -430,6 +455,8 @@ for p in PRODUCTS:
   <div><h2>出貨</h2><p>每天手工現烤、每日限量，蝦皮下單後 3 天內出貨。需要指定日期請在訂單備註寫明。</p></div>
 </section>
 {f'<section class="wrap pd-gal">{gal}</section>' if gal else ''}
+{f"""<section class="wrap pd-video"><h2 class="sec-h">看看怎麼做</h2><video controls playsinline preload="none" poster="../images/{v['poster']}" width="540" height="960"><source src="../{v['src']}" type="video/mp4"></video><p class="small">{v['desc']}</p></section>""" if v else ''}
+{(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">' + "".join(card(f"../journal/{a['slug']}.html", f"../images/{a['img']}", a['title'], a['desc']) for a in rel) + '</div></section>' if rel else '')([a for a in ARTICLES if p in mentions(a)][:3])}
 <section class="wrap journal-teaser"><h2 class="sec-h">也可以搭配</h2><div class="jt-list">{others}</div></section>
 """
     h += footer(path)
@@ -475,7 +502,7 @@ pages["gifts.html"] = g
 
 # ---------------- 日誌列表與文章 ----------------
 j = head("烘焙日誌｜伴手禮挑選與團購小知識｜小小花手工烘焙坊",
-         "小小花手工烘焙坊的烘焙日誌：台中伴手禮怎麼挑、辦公室團購點心怎麼訂。", "journal.html",
+         "小小花手工烘焙坊的烘焙日誌：" + "、".join(a["title"].split("？")[0].split("｜")[0] for a in ARTICLES[:4]) + "等送禮、團購與保存小知識。", "journal.html",
          graph(BRAND_LD, crumbs_ld([("首頁", ""), ("烘焙日誌", "journal.html")])))
 j += header("journal.html")
 j += """<section class="page-head wrap"><h1>烘焙日誌</h1><p>送禮、團購、保存，烤箱旁邊想到的事，寫下來給你參考。</p></section>
@@ -484,22 +511,36 @@ j += """<section class="page-head wrap"><h1>烘焙日誌</h1><p>送禮、團購�
 j += footer("journal.html")
 pages["journal.html"] = j
 
-def render_body(body):
+def render_body(body, link_pre="../"):
+    """內文第一次提到商品名稱時，自動連到商品頁（標題不加連結）。"""
+    done = set()
+    def link(t):
+        for p in PRODUCTS:
+            nm = SHORT[p["slug"]]
+            if p["slug"] not in done and nm in t:
+                t = t.replace(nm, f'<a href="{link_pre}products/{p["slug"]}.html">{nm}</a>', 1); done.add(p["slug"])
+        return t
     out = []
     for kind, val in body:
-        if kind in ("h2", "h3", "p"): out.append(f"<{kind}>{val}</{kind}>")
-        else: out.append(f"<{kind}>" + "".join(f"<li>{x}</li>" for x in val) + f"</{kind}>")
+        if kind in ("h2", "h3"): out.append(f"<{kind}>{val}</{kind}>")
+        elif kind == "p": out.append(f"<p>{link(val)}</p>")
+        else: out.append(f"<{kind}>" + "".join(f"<li>{link(x)}</li>" for x in val) + f"</{kind}>")
     return "\n".join(out)
 
 for a in ARTICLES:
     path = f"journal/{a['slug']}.html"
+    mod = a.get("updated", a["date"])
     h = head(f"{a['title']}｜小小花手工烘焙坊", a["desc"], path,
-             graph({"@type": "Article", "headline": a["title"], "description": a["desc"],
+             graph({"@type": "BlogPosting", "headline": a["title"], "description": a["desc"],
                     "image": f"{SITE}/images/{a['img']}", "inLanguage": "zh-Hant-TW",
-                    "datePublished": a["date"], "author": {"@type": "Organization", "name": "小小花手工烘焙坊"},
-                    "publisher": {"@type": "Organization", "name": "小小花手工烘焙坊", "logo": {"@type": "ImageObject", "url": f"{SITE}/images/logo.jpg"}},
+                    "datePublished": a["date"] + "T09:00:00+08:00", "dateModified": mod + "T09:00:00+08:00",
+                    "author": {"@type": "Organization", "name": "小小花手工烘焙坊", "url": f"{SITE}/about.html"},
+                    "publisher": {"@id": f"{SITE}/#brand"},
+                    "about": [{"@type": "Product", "name": p["name"], "url": f"{SITE}/products/{p['slug']}.html"} for p in mentions(a)],
                     "mainEntityOfPage": f"{SITE}/{path}"},
-                   crumbs_ld([("首頁", ""), ("烘焙日誌", "journal.html"), (a["title"], path)])), og_img=a["img"])
+                   BRAND_LD,
+                   crumbs_ld([("首頁", ""), ("烘焙日誌", "journal.html"), (a["title"], path)])),
+             og_img=a["img"], og_type="article", published=a["date"], modified=mod)
     h += header(path)
     h += f"""
 <nav class="crumbs wrap" aria-label="目前位置"><a href="../index.html">首頁</a> / <a href="../journal.html">烘焙日誌</a> / <span>{a['title']}</span></nav>
@@ -509,18 +550,20 @@ for a in ARTICLES:
     <p class="post-lead">{a['desc']}</p>
     <p class="post-date">{int(a['date'][:4])} 年 {int(a['date'][5:7])} 月 {int(a['date'][8:])} 日</p>
   </header>
-  <figure class="post-photo wrap-narrow"><img src="../images/{a['img']}" alt="" width="900" height="900"></figure>
+  <figure class="post-photo wrap-narrow"><img src="../images/{a['img']}" alt="{a.get('img_alt', a['title'])}" width="900" height="900" fetchpriority="high"></figure>
   <div class="post-body wrap-narrow">
 {render_body(a['body'])}
     <p class="post-cta"><a class="btn" href="{SHOP}" rel="noopener">到蝦皮賣場看看</a></p>
   </div>
 </article>
+{(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">文中提到的點心</h2><div class="jt-list">' + "".join(card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}") for p in rel) + '</div></section>' if rel else '')(mentions(a))}
+<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">{"".join(card(f"{o['slug']}.html", f"../images/{o['img']}", o['title'], o['desc']) for o in [o for o in ARTICLES if o is not a][:3])}</div></section>
 """
     h += footer(path)
     pages[path] = h
 
 # ---------------- 關於 ----------------
-ab = head("關於小小花手工烘焙坊｜台中的手工烘焙小店", "小小花手工烘焙坊在台中，小量手工製作、每天現烤、每日限量，在蝦皮賣場販售。",
+ab = head("關於小小花手工烘焙坊｜台中的手工烘焙小店", "小小花手工烘焙坊在台中，塔皮、內餡、餅皮都自己做，小量手工製作、每天現烤、每日限量。招牌夏威夷豆塔與蔥軋餅，在蝦皮賣場「小小花手工烘焙」販售。",
           "about.html", graph(BRAND_LD, crumbs_ld([("首頁", ""), ("關於小小花", "about.html")])))
 ab += header("about.html")
 ab += f"""
@@ -554,13 +597,22 @@ pages["faq.html"] = fq
 
 # ---------------- 輸出 ----------------
 _newest = max(a["date"] for a in ARTICLES)
-LASTMOD = {"index.html": _newest, "journal.html": _newest}
+_base = max(_newest, SITE_UPDATED)
+LASTMOD = {"index.html": _base, "journal.html": _base}
 LASTMOD.update({f"journal/{a['slug']}.html": a["date"] for a in ARTICLES})
 for path, html in pages.items():
     out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    "".join(f"  <url><loc>{SITE}/{'' if p=='index.html' else p}</loc><lastmod>{LASTMOD.get(p, '2026-11-09')}</lastmod></url>\n" for p in pages) + "</urlset>\n", encoding="utf-8")
-(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+import re
+def _imgs(html):
+    seen = []
+    for m in re.findall(r'<img src="(?:\.\./)*images/([^"]+)"', html):
+        if m != "logo.jpg" and m not in seen: seen.append(m)
+    return seen
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+    "".join(f"  <url><loc>{SITE}/{'' if p=='index.html' else p}</loc><lastmod>{max(LASTMOD.get(p, SITE_UPDATED), SITE_UPDATED) if not p.startswith('journal/') else LASTMOD[p]}</lastmod>"
+            + "".join(f"<image:image><image:loc>{SITE}/images/{i}</image:loc></image:image>" for i in _imgs(html)[:10]) + "</url>\n"
+            for p, html in pages.items()) + "</urlset>\n", encoding="utf-8")
+# robots.txt 放在 repo 根目錄（網域根目錄才有效），這裡不再產生。
 
 # llms.txt：給 ChatGPT、Perplexity 等 AI 搜尋讀的網站摘要（https://llmstxt.org 格式）
 def _price(o): return f"NT${o[1]:,}"
