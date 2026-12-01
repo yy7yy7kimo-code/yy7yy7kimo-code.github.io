@@ -116,11 +116,15 @@ ARTICLES = [
              ("h2", "大量訂購的步驟"),
              ("ol", ["整理名單和每家要送的品項、數量", "到蝦皮賣場「小小花手工烘焙」用聊聊告訴我們數量和希望收到的日期", "確認可以出貨的時間後下單，在備註寫上日期", "收到後檢查數量，再依名單送出"]),
              ("p", "小小花在台中每天手工現烤，每日限量。年底訂單多，越早聊聊越好排。收到後如果不滿意，在保存期限內寄回就直接退款，送禮比較安心。")]),
-  dict(slug="lunar-new-year-gift-guide", date="2026-11-11", updated="2026-12-01", title="過年伴手禮怎麼準備？年節送禮的預購時程與份量",
-       desc="過年前大家都在搶訂，手工點心產量有限。整理年節送禮要提早多久訂、送長輩和送客戶各挑什麼、份量怎麼抓。",
+  dict(slug="lunar-new-year-gift-guide", date="2026-11-11", updated="2026-12-01", title="過年送禮時間怎麼抓？年節伴手禮預購時程與份量",
+       desc="過年送禮什麼時候送、要提早多久訂？整理送客戶、拜訪長輩、開工分享的送禮時間，加上預購時程和份量建議。",
        img="box24.jpg",
        body=[("h2", "手工點心，過年前要提早訂"),
              ("p", "農曆年前是一年訂單最多的時候。手工烘焙每天能烤的數量固定，越接近過年越容易排不進去。建議過年前兩到三週就先預購，並在訂單備註寫上希望收到的日期。"),
+             ("h2", "過年送禮時間怎麼抓"),
+             ("p", "不同對象，習慣送禮的時間不太一樣。先想好什麼時候要送，再往前推訂購日。"),
+             ("ul", ["送客戶、合作廠商：過年放假前一到兩週送到，對方還在上班，收得到也來得及分享", "回家過年、拜訪長輩：除夕前收到就好，初一到初五拜年時帶著走", "辦公室開工：開工第一天帶進辦公室，記得避開放假期間到貨"]),
+             ("p", "超商取貨有取件期限，放假期間沒人收就容易錯過。在訂單備註寫上希望收到的日期，比較不會撲空。"),
              ("h2", "依送禮對象挑選"),
              ("h3", "回家過年、拜訪長輩"),
              ("p", "選拿出來體面、口感不會太硬的禮盒。小小花的夏威夷豆塔 10 入粉色提盒、12 入禮盒，提著就能出門，長輩也咬得動。"),
@@ -320,8 +324,8 @@ def body_text(a): return "".join(v if isinstance(v, str) else "".join(v) for _, 
 import re
 def name_re(slug): return re.compile(("(?<!鹽)" if slug == "nougat-cracker" else "") + re.escape(SHORT[slug]))
 def mentions(a): return [p for p in PRODUCTS if name_re(p["slug"]).search(body_text(a)) or name_re(p["slug"]).search(a["title"])]
-def card(href, img, title, desc):
-    return f'<a class="jt" href="{href}"><img src="{img}" alt="" loading="lazy" width="600" height="600"><span class="jt-title">{title}</span><span class="jt-desc">{desc}</span></a>'
+def card(href, img, title, desc, alt=None):
+    return f'<a class="jt" href="{href}"><img src="{img}" alt="{alt or title}" loading="lazy" width="600" height="600"><span class="jt-title">{title}</span><span class="jt-desc">{desc}</span></a>'
 
 # ---------------- 首頁 ----------------
 pre = ""
@@ -399,7 +403,7 @@ home += f"""
   <h2 id="jt-h" class="sec-h">烘焙日誌</h2>
   <div class="jt-list">
 """ + "".join(f"""    <a class="jt" href="journal/{a['slug']}.html">
-      <img src="images/{a['img']}" alt="" loading="lazy" width="600" height="600">
+      <img src="images/{a['img']}" alt="{a.get('img_alt', a['title'])}" loading="lazy" width="600" height="600">
       <span class="jt-title">{a['title']}</span>
       <span class="jt-desc">{a['desc']}</span>
     </a>
@@ -412,7 +416,7 @@ pages["index.html"] = home
 
 # ---------------- 今日出爐（商品總覽） ----------------
 pre = ""
-mp = head("商品與價格｜夏威夷豆塔・牛軋餅・杏仁船餅｜小小花手工烘焙坊",
+mp = head("菜單與價格｜夏威夷豆塔・牛軋餅・杏仁船餅｜小小花手工烘焙坊",
           "小小花手工烘焙坊全部商品：夏威夷豆塔（10入、12入、24入、單顆）、牛軋餅（16、24、40片）、杏仁船餅、鹽牛軋餅。價格與蝦皮購買連結。",
           "menu.html", graph(BRAND_LD, {"@type": "ItemList", "name": "小小花手工烘焙坊 商品",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": product_ld(p)} for i, p in enumerate(PRODUCTS)]},
@@ -455,7 +459,7 @@ for p in PRODUCTS:
     h += header(path)
     gal = "".join(f'<img src="../images/{g}" alt="{p["name"]}" loading="lazy" width="600" height="600">' for g in p["gallery"])
     opts = "".join(f'<li><span class="m-opt">{n}</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">NT${pr}</span><a class="btn btn-sm" href="{u}" rel="noopener">購買</a></li>' for n, pr, u in p["options"])
-    others = "".join(f'<a class="jt" href="{o["slug"]}.html"><img src="../images/{o["img"]}" alt="" loading="lazy" width="600" height="600"><span class="jt-title">{o["name"]}</span><span class="jt-desc">{o["tagline"]}</span></a>' for o in PRODUCTS if o is not p)
+    others = "".join(f'<a class="jt" href="{o["slug"]}.html"><img src="../images/{o["img"]}" alt="{o["name"]}" loading="lazy" width="600" height="600"><span class="jt-title">{o["name"]}</span><span class="jt-desc">{o["tagline"]}</span></a>' for o in PRODUCTS if o is not p)
     h += f"""
 <nav class="crumbs wrap" aria-label="目前位置"><a href="../index.html">首頁</a> / <a href="../menu.html">今日出爐</a> / <span>{p['name']}</span></nav>
 <section class="wrap pd">
@@ -479,7 +483,7 @@ for p in PRODUCTS:
 </section>
 {f'<section class="wrap pd-gal">{gal}</section>' if gal else ''}
 {f"""<section class="wrap pd-video"><h2 class="sec-h">看看怎麼做</h2><video controls playsinline preload="none" poster="../images/{v['poster']}" width="540" height="960"><source src="../{v['src']}" type="video/mp4"></video><p class="small">{v['desc']}</p></section>""" if v else ''}
-{(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">' + "".join(card(f"../journal/{a['slug']}.html", f"../images/{a['img']}", a['title'], a['desc']) for a in rel) + '</div></section>' if rel else '')([a for a in ARTICLES if p in mentions(a)][:3])}
+{(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">' + "".join(card(f"../journal/{a['slug']}.html", f"../images/{a['img']}", a['title'], a['desc'], a.get('img_alt')) for a in rel) + '</div></section>' if rel else '')([a for a in ARTICLES if p in mentions(a)][:3])}
 <section class="wrap journal-teaser"><h2 class="sec-h">也可以搭配</h2><div class="jt-list">{others}</div></section>
 """
     h += footer(path)
@@ -530,7 +534,7 @@ j = head("烘焙日誌｜伴手禮挑選與團購小知識｜小小花手工烘�
 j += header("journal.html")
 j += """<section class="page-head wrap"><h1>烘焙日誌</h1><p>送禮、團購、保存，烤箱旁邊想到的事，寫下來給你參考。</p></section>
 <section class="wrap journal-teaser"><div class="jt-list">""" + "".join(f"""
-  <a class="jt" href="journal/{a['slug']}.html"><img src="images/{a['img']}" alt="" loading="lazy" width="600" height="600"><span class="jt-title">{a['title']}</span><span class="jt-desc">{a['desc']}</span></a>""" for a in ARTICLES) + "</div></section>\n"
+  <a class="jt" href="journal/{a['slug']}.html"><img src="images/{a['img']}" alt="{a.get('img_alt', a['title'])}" loading="lazy" width="600" height="600"><span class="jt-title">{a['title']}</span><span class="jt-desc">{a['desc']}</span></a>""" for a in ARTICLES) + "</div></section>\n"
 j += footer("journal.html")
 pages["journal.html"] = j
 
@@ -580,7 +584,7 @@ for a in ARTICLES:
   </div>
 </article>
 {(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">文中提到的點心</h2><div class="jt-list">' + "".join(card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}") for p in rel) + '</div></section>' if rel else '')(mentions(a))}
-<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">{"".join(card(f"{o['slug']}.html", f"../images/{o['img']}", o['title'], o['desc']) for o in [o for o in ARTICLES if o is not a][:3])}</div></section>
+<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">{"".join(card(f"{o['slug']}.html", f"../images/{o['img']}", o['title'], o['desc'], o.get('img_alt')) for o in [o for o in ARTICLES if o is not a][:3])}</div></section>
 """
     h += footer(path)
     pages[path] = h
