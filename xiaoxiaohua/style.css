@@ -11,7 +11,7 @@
   --mint:#9ED3CA;       /* 粉綠禮盒 */
   --line:#D9CBBB;
   --hand:"LXGW WenKai TC","Kaiti TC","STKaiti",serif;
-  --sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;
+  --sans:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

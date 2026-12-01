@@ -178,7 +178,7 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "5"
+CSS_V = "6"
 
 SITE_UPDATED = "2026-12-01"   # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
@@ -213,7 +213,8 @@ def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", p
 <link rel="icon" href="{pre}images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="{pre}style.css?v={CSS_V}">
 {ld}
 </head>
