@@ -9,6 +9,21 @@ SITE = "https://yy7yy7kimo-code.github.io/xiaoxiaohua"   # 上線時換成實際
 SHOP = "https://shopee.tw/yy7yy7kimo"
 def sp(pid): return f"https://shopee.tw/product/12494/{pid}"
 
+REVIEWS = [  # 來源：FB 粉專評論（2026-12-01 擷取，100% 推薦、27 則）；只引用與現有商品相關的句子
+  ("夏威夷豆塔，又便宜還豆子滿滿。……杏仁船型餅也香酥脆。", "FB 粉專評論・2019"),
+  ("想到豆塔就想到小花，非常好吃。", "FB 粉專評論・2021"),
+  ("夏威夷豆塔好吃，推薦。", "FB 粉專評論・2021"),
+]
+FB_URL = "https://www.facebook.com/yy7yy7kimo/reviews"
+def reviews_html(pre=""):
+    items = "".join(f'<figure class="rv"><blockquote>「{q}」</blockquote><figcaption>{c}</figcaption></figure>' for q, c in REVIEWS)
+    return f"""<section class="wrap reviews" aria-labelledby="rv-h">
+  <h2 id="rv-h" class="sec-h">吃過的人怎麼說</h2>
+  <p class="small">Facebook 粉絲專頁 100% 推薦（27 則評論）。以下節錄自真實評論。</p>
+  <div class="rv-list">{items}</div>
+  <p class="more-link"><a class="text-link" href="{FB_URL}" rel="noopener">看 Facebook 上的全部評論</a></p>
+</section>
+"""
 SOCIAL = [("蝦皮賣場", SHOP), ("Facebook", "https://www.facebook.com/yy7yy7kimo"),
           ("Instagram", "https://www.instagram.com/xiaoxian9681/"),
           ("Threads", "https://www.threads.com/@xiaoxian9681"),
@@ -149,19 +164,18 @@ ARTICLES = [
              ("p", "牛軋餅保存期限 15 天，其他品項以包裝上的標示為準。要送人的話，記得把收到的日期算進去；送禮日還沒到，可以在蝦皮訂單備註指定出貨日。"),
              ("h2", "受潮了怎麼辦"),
              ("p", "餅乾類如果放到有點軟，可以用烤箱低溫烤 2～3 分鐘再放涼，酥脆感會回來一些。牛軋夾心的品項不建議回烤，以免牛軋融化。")]),
-  dict(slug="how-to-choose-taichung-gift", date="2026-11-09", updated="2026-12-01", title="台中伴手禮怎麼挑？依送禮對象選對點心",
-       desc="送長輩、送同事、送客戶，適合的伴手禮不一樣。整理挑選時可以看的四件事：對象、份量、包裝、保存。",
+  dict(slug="how-to-choose-taichung-gift", date="2026-11-09", updated="2026-12-01", title="挑伴手禮前先看這 4 點：份量、包裝、保存期限與到貨日",
+       desc="伴手禮好不好送，常常不是口味，而是份量不對、包裝不夠、放太久或來不及到。整理挑選前要確認的 4 件事。",
        img="tart-box.jpg",
-       body=[("h2", "先想清楚送給誰"),
-             ("p", "伴手禮最常見的三種場合：拜訪長輩親友、辦公室分享、公司送客戶。對象不同，要看的重點也不同。"),
-             ("h3", "拜訪長輩、親友"),
-             ("p", "選有提盒、拿出來好看的禮盒。口感不要太硬，份量一盒 10～12 顆剛好，不會吃不完。小小花的夏威夷豆塔附粉色提盒，提著就能出門。"),
-             ("h3", "辦公室分享"),
-             ("p", "選單片密封的點心，大家各拿一片不用分。份量要夠多，16～40 片依人數挑。牛軋餅單片密封，甜鹹都有人喜歡。"),
-             ("h3", "公司送客戶、企業贈禮"),
-             ("p", "選外觀體面、可以大量訂的品項，並提早確認出貨日期。手工點心產量有限，建議至少提前一週詢問。"),
-             ("h2", "下單前確認保存期限"),
+       body=[("p", "挑伴手禮時，大家通常先想口味。但真正讓人送得安心的，往往是這 4 件小事。依送禮對象怎麼挑，可以看<a href=\"../gifts.html\">送禮指南</a>。"),
+             ("h2", "1. 份量：夠分、又不會吃不完"),
+             ("p", "送一個家庭，一盒 10～12 顆剛好；辦公室分享，大約每人一到兩片，16～40 片依人數挑。人多時寧可多一點，最怕有人拿不到。"),
+             ("h2", "2. 包裝：拿出來體面、分送方便"),
+             ("p", "親自拜訪選有提盒的，提著就能出門，不用另外包裝；分給很多人選單片密封的，拿了就走也比較衛生。小小花的夏威夷豆塔附提盒或禮盒，牛軋餅單片密封。"),
+             ("h2", "3. 保存期限：算好送出去的時間"),
              ("p", "手工點心沒有大量防腐，保存期限通常比較短。例如小小花的牛軋餅保存期限 15 天。送禮時間還沒到，可以在備註指定出貨日，收到時最新鮮。"),
+             ("h2", "4. 到貨日：手工點心要提早訂"),
+             ("p", "手工點心每天產量有限，小小花一般下單後 3 天內出貨。要送禮或大量訂購，建議至少提前一週在蝦皮聊聊確認，並在訂單備註寫上希望收到的日期。"),
              ("h2", "小小花的建議組合"),
              ("ul", ["送長輩：夏威夷豆塔 10 入粉色提盒", "送同事：牛軋餅 24 片", "送客戶：夏威夷豆塔 12 入禮盒或 24 入豪華提盒", "先試吃：單顆豆塔 + 杏仁船餅 + 鹽牛軋餅"])]),
   dict(slug="office-group-order-guide", date="2026-11-09", updated="2026-12-01", title="辦公室團購點心怎麼訂才不手忙腳亂",
@@ -178,7 +192,7 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "6"
+CSS_V = "7"
 
 SITE_UPDATED = "2026-12-01"   # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
@@ -213,7 +227,7 @@ def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", p
 <link rel="icon" href="{pre}images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<script>addEventListener("load",function(){{var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap";document.head.appendChild(l)}})</script>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap"></noscript>
 <link rel="stylesheet" href="{pre}style.css?v={CSS_V}">
 {ld}
@@ -346,7 +360,7 @@ home += f"""
       </div>
     </div>
     <figure class="hero-photo">
-      <img src="images/hero.jpg" alt="木砧板上剛出爐的夏威夷豆塔，整顆夏威夷豆鋪滿塔皮" width="1000" height="979" fetchpriority="high">
+      <img src="images/hero.jpg" srcset="images/hero-640.jpg 640w, images/hero.jpg 1000w" sizes="(max-width: 900px) 92vw, 520px" alt="木砧板上剛出爐的夏威夷豆塔，整顆夏威夷豆鋪滿塔皮" width="1000" height="979" fetchpriority="high">
       <figcaption>夏威夷豆塔，單顆約 30 克</figcaption>
     </figure>
   </div>
@@ -400,6 +414,7 @@ home += f"""
   </div>
 </section>
 
+""" + reviews_html() + """
 <section class="wrap journal-teaser" aria-labelledby="jt-h">
   <h2 id="jt-h" class="sec-h">烘焙日誌</h2>
   <div class="jt-list">
@@ -603,14 +618,20 @@ ab += f"""
     <p>小小花手工烘焙坊在台中，是一間小小的手工烘焙坊。塔皮、內餡、餅皮都自己做，每天小量出爐，所以每日限量。</p>
     <p>每一批都在烤箱前看著出爐，再仔細包裝、準時寄出。想吃的時候，到蝦皮賣場「小小花手工烘焙」下單就好。</p>
     <p>我們相信一盒好吃的點心，就是最直接的心意：送長輩、謝謝同事，或是犒賞努力了一整天的自己。</p>
+    <p>從 2016 年起，就陸續有吃過的朋友在 Facebook 粉絲專頁留下評價，目前 27 則評論、100% 推薦。很多人第一次認識小小花，就是從一顆夏威夷豆塔開始。</p>
   </div>
+</section>
+<section class="wrap pd-more">
+  <div><h2>我們做的點心</h2><p>招牌是夏威夷豆塔：整顆夏威夷豆鋪滿酥脆塔皮，有 10 入提盒、12 入禮盒、24 入豪華提盒和單顆。另有單片密封的牛軋餅、杏仁船餅和鹽牛軋餅，適合辦公室分享和團購。<a class="text-link" href="menu.html">看全部商品</a></p></div>
+  <div><h2>在哪裡買</h2><p>請到蝦皮賣場「小小花手工烘焙」下單，我們從台中手工現烤後寄出，下單後 3 天內出貨，可選 7-ELEVEN 或萊爾富超商取貨。</p></div>
+  <div><h2>聯絡我們</h2><p>大量訂購、指定日期或任何問題，歡迎在蝦皮聊聊或 Facebook 粉絲專頁私訊我們。</p></div>
 </section>
 <section class="wrap pd-more">
   <div><h2>每天手工現烤</h2><p>小量製作，新鮮出爐後包裝寄出，下單後 3 天內出貨。</p></div>
   <div><h2>送禮不用再包</h2><p>夏威夷豆塔附提盒或禮盒，牛軋餅 40 片附禮盒和提袋。</p></div>
   <div><h2>大量訂購先聊聊</h2><p>公司贈禮、團購請先在蝦皮聊聊，確認產能後回覆出貨日。</p></div>
 </section>
-"""
+""" + reviews_html()
 ab += footer("about.html")
 pages["about.html"] = ab
 
