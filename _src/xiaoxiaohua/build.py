@@ -321,7 +321,7 @@ def product_ld(p):
              {"@type": "AggregateOffer", "lowPrice": str(min(prices)), "highPrice": str(max(prices)), "offerCount": len(prices)})
     offer.update({"priceCurrency": "TWD", "availability": "https://schema.org/InStock", "url": p["options"][0][2],
                   "shippingDetails": SHIPPING, "hasMerchantReturnPolicy": RETURNS})
-    return {"@type": "Product", "name": p["name"], "description": p["intro"],
+    return {"@type": "Product", "@id": f"{SITE}/products/{p['slug']}.html#product", "name": p["name"], "description": p["intro"],
             "image": [f"{SITE}/images/{p['img']}"] + [f"{SITE}/images/{g}" for g in p["gallery"]],
             "brand": {"@type": "Brand", "name": "小小花手工烘焙坊"}, "offers": offer,
             "url": f"{SITE}/products/{p['slug']}.html"}
@@ -598,7 +598,8 @@ for a in ARTICLES:
                     "datePublished": a["date"] + "T09:00:00+08:00", "dateModified": mod + "T09:00:00+08:00",
                     "author": {"@type": "Organization", "name": "小小花手工烘焙坊", "url": f"{SITE}/about.html"},
                     "publisher": {"@id": f"{SITE}/#brand"},
-                    "about": [{"@type": "Product", "name": p["name"], "url": f"{SITE}/products/{p['slug']}.html"} for p in mentions(a)],
+                    # 只用 @id 指向商品頁的 Product，避免文章頁出現缺價格的 Product（Search Console 會報「產品摘要」錯誤）
+                    "about": [{"@id": f"{SITE}/products/{p['slug']}.html#product"} for p in mentions(a)],
                     "mainEntityOfPage": f"{SITE}/{path}"},
                    BRAND_LD,
                    crumbs_ld([("首頁", ""), ("烘焙日誌", "journal.html"), (a["title"], path)])),
