@@ -110,17 +110,17 @@ ARTICLES = [
              ("p", "放在陰涼乾燥處，避開陽光直射和高溫的車內。保存期限以包裝標示為準，婚禮前太早收到的話，可以在備註指定出貨日。"),
              ("h2", "也可以搭配其他規格"),
              ("p", "親友長輩想要一份比較有份量的，可以另外挑夏威夷豆塔提盒，或看<a href=\"../gifts.html\">送禮指南</a>依對象挑選。分給賓客的小物，則用單片包裝最方便。")]),
-  dict(slug="christmas-gift-exchange-ideas", date="2026-12-01", title="聖誕節交換禮物怎麼挑？200、300、500 元預算的點心選法",
+  dict(slug="christmas-gift-exchange-ideas", date="2026-12-01", updated="2026-12-06", title="聖誕節交換禮物怎麼挑？200、300、500 元預算的點心選法",
        desc="公司、朋友聖誕交換禮物，送吃的最不會踩雷。依 200、300、500 元預算整理手工點心選法，加上包裝、份量和下單時間要注意的地方。",
        img="tart-box.jpg", img_alt="粉色提盒裝的夏威夷豆塔，適合當聖誕交換禮物",
        body=[("h2", "交換禮物為什麼適合送點心"),
              ("p", "聖誕節交換禮物，最怕抽到的人用不到。點心是大家都能吃、吃完不佔空間的選擇，不用猜對方喜好，也不用擔心尺寸、顏色。挑單片包裝、外盒好看的手工點心，拆開那一刻就有過節的感覺。"),
              ("h2", "先看預算：交換禮物常見的三種金額"),
-             ("h3", "200 元左右：小型聚會、同學朋友"),
+             ("h3", "200 元交換禮物：小型聚會、同學朋友"),
              ("p", "牛軋餅 16 片 NT$192，剛好在 200 元內。鹹香蔥餅皮夾 Q 軟牛軋糖，甜鹹剛好，每片單獨密封，抽到的人可以帶回家慢慢吃，也可以分給家人。"),
-             ("h3", "300 元左右：公司部門、社團聚會"),
+             ("h3", "300 元交換禮物：公司部門、社團聚會"),
              ("p", "牛軋餅 24 片 NT$288，份量多一點，抽到的人拿回辦公室還能分同事。如果想要比較有「禮物感」的外觀，可以加幾顆單顆獨立包裝的夏威夷豆塔（每顆 NT$39）湊成一份。"),
-             ("h3", "500 元以內：公司尾牙、年終交換"),
+             ("h3", "500 元交換禮物：公司尾牙、年終交換"),
              ("p", "夏威夷豆塔 10 入粉色提盒 NT$390，或 12 入禮盒 NT$499，外盒就很體面，不用再另外包裝。想要份量大、全家都能吃，牛軋餅 40 片禮盒附提袋 NT$480 也很適合。"),
              ("h2", "自己湊一份小禮物"),
              ("p", "預算比較彈性、想讓禮物看起來豐富，可以用單片包裝的點心混搭："),
@@ -150,11 +150,15 @@ ARTICLES = [
              ("h2", "大量訂購的步驟"),
              ("ol", ["整理名單和每家要送的品項、數量", "到蝦皮賣場「小小花手工烘焙」用聊聊告訴我們數量和希望收到的日期", "確認可以出貨的時間後下單，在備註寫上日期", "收到後檢查數量，再依名單送出"]),
              ("p", "小小花在台中每天手工現烤，每日限量。年底訂單多，越早聊聊越好排。收到後如果不滿意，在保存期限內寄回就直接退款，送禮比較安心。")]),
-  dict(slug="lunar-new-year-gift-guide", date="2026-11-11", updated="2026-12-01", title="過年送禮時間怎麼抓？年節伴手禮預購時程與份量",
-       desc="過年送禮什麼時候送、要提早多久訂？整理送客戶、拜訪長輩、開工分享的送禮時間，加上預購時程和份量建議。",
+  dict(slug="lunar-new-year-gift-guide", date="2026-11-11", updated="2026-12-06", title="2027 過年送禮時間怎麼抓？除夕 2/5，年節伴手禮預購時程表",
+       desc="2027 除夕是 2/5（五），春節連假 2/4～2/10，2/11 開工。整理送客戶、拜訪長輩、開工分享各要哪一天送到、什麼時候預購，加上份量建議。",
        img="box24.jpg",
        body=[("h2", "手工點心，過年前要提早訂"),
              ("p", "農曆年前是一年訂單最多的時候。手工烘焙每天能烤的數量固定，越接近過年越容易排不進去。建議過年前兩到三週就先預購，並在訂單備註寫上希望收到的日期。"),
+             ("h2", "2027 過年日期一次看"),
+             ("ul", ["除夕：2027 年 2 月 5 日（星期五）", "春節連假：2/4（四）～2/10（三），共 7 天", "開工：2/11（四）"]),
+             ("h2", "2027 年節送禮時程表"),
+             ("ul", ["1 月中旬前：先預購，在訂單備註寫上希望收到的日期", "1/21～1/28：送客戶、合作廠商的禮盒最好在這段時間送到，對方還沒放假", "2/3 前：回家過年、拜訪長輩要用的禮盒收到手", "2/11 開工：開工點心可以連假前先收到放辦公室，或指定 2/11 當天到貨，避免連假期間送到沒人收"]),
              ("h2", "過年送禮時間怎麼抓"),
              ("p", "不同對象，習慣送禮的時間不太一樣。先想好什麼時候要送，再往前推訂購日。"),
              ("ul", ["送客戶、合作廠商：過年放假前一到兩週送到，對方還在上班，收得到也來得及分享", "回家過年、拜訪長輩：除夕前收到就好，初一到初五拜年時帶著走", "辦公室開工：開工第一天帶進辦公室，記得避開放假期間到貨"]),
@@ -170,17 +174,19 @@ ARTICLES = [
              ("ul", ["一個家庭：豆塔 10～12 入一盒", "重要客戶：24 入豪華提盒", "20 人左右辦公室：牛軋餅 24～40 片", "想多種口味：單顆豆塔、杏仁船餅、鹽牛軋餅混搭"]),
              ("h2", "收到後怎麼放"),
              ("p", "放在陰涼乾燥處，避免陽光直射和高溫的車內。牛軋餅保存期限 15 天，其他品項以包裝標示為準。離送禮日還有一段時間，就在備註指定出貨日，收到時最新鮮。")]),
-  dict(slug="how-to-store-handmade-cookies", date="2026-11-11", updated="2026-12-01", title="手工餅乾、豆塔怎麼保存？收到後這樣放最好吃",
-       desc="手工點心沒有大量添加防腐，放法對了才會一直酥脆。整理收到後的擺放位置、開封後怎麼收、哪些地方不要放。",
+  dict(slug="how-to-store-handmade-cookies", date="2026-11-11", updated="2026-12-06", title="手工餅乾保存期限多久？豆塔、牛軋餅收到後這樣放最好吃",
+       desc="手工餅乾保存期限看包裝標示，小小花牛軋餅是 15 天。整理收到後放哪裡、開封後怎麼收、哪些地方不要放，以及受潮了怎麼辦。",
        img="tart-single.jpg",
-       body=[("h2", "收到後先放陰涼乾燥處"),
+       body=[("h2", "手工餅乾保存期限多久"),
+             ("p", "每一款手工點心的保存期限不一樣，請以包裝上的標示為準。以小小花為例，牛軋餅保存期限 15 天，夏威夷豆塔、杏仁船餅、鹽牛軋餅請看包裝標示。要送人的話，記得把收到的日期算進去。"),
+             ("h2", "收到後先放陰涼乾燥處"),
              ("p", "手工烘焙點心最怕潮濕和高溫。收到後放在室內陰涼、通風的地方，像櫃子裡或桌面陰影處，避開窗邊陽光和電器散熱口。"),
              ("h2", "這些地方不要放"),
              ("ul", ["夏天的車內：溫度很高，牛軋糖會變軟、塔皮會出油", "浴室或廚房水槽旁：濕氣重，餅皮容易受潮", "冰箱冷藏：拿出來會反潮，口感變軟"]),
              ("h2", "開封後怎麼收"),
              ("p", "單片包裝的牛軋餅、杏仁船餅，拆一片吃一片，沒拆的繼續放盒子裡就好。整盒開過的，把盒蓋蓋好，或放進密封袋擠出空氣，並盡早吃完。"),
-             ("h2", "保存期限看包裝"),
-             ("p", "牛軋餅保存期限 15 天，其他品項以包裝上的標示為準。要送人的話，記得把收到的日期算進去；送禮日還沒到，可以在蝦皮訂單備註指定出貨日。"),
+             ("h2", "送禮日還沒到怎麼辦"),
+             ("p", "離送禮日還有一段時間，可以在蝦皮訂單備註指定出貨日，收到時最新鮮，也不用在家放太久。"),
              ("h2", "受潮了怎麼辦"),
              ("p", "餅乾類如果放到有點軟，可以用烤箱低溫烤 2～3 分鐘再放涼，酥脆感會回來一些。牛軋夾心的品項不建議回烤，以免牛軋融化。")]),
   dict(slug="how-to-choose-taichung-gift", date="2026-11-09", updated="2026-12-01", title="挑伴手禮前先看這 4 點：份量、包裝、保存期限與到貨日",
@@ -357,6 +363,24 @@ SHORT = {"macadamia-tart": "夏威夷豆塔", "nougat-cracker": "牛軋餅", "al
 def body_text(a): return "".join(v if isinstance(v, str) else "".join(v) for _, v in a["body"])
 import re
 def name_re(slug): return re.compile(("(?<!鹽)" if slug == "nougat-cracker" else "") + re.escape(SHORT[slug]))
+# 每篇文章底下「延伸閱讀」要推薦哪幾篇：依主題手動配對，讓每篇都有其他文章連進來。
+# 新文章沒列在這裡時，會自動補上最新的幾篇。
+RELATED = {
+    "christmas-gift-exchange-ideas": ["year-end-corporate-gift-box", "lunar-new-year-gift-guide", "office-group-order-guide"],
+    "year-end-corporate-gift-box": ["lunar-new-year-gift-guide", "christmas-gift-exchange-ideas", "how-to-choose-taichung-gift"],
+    "lunar-new-year-gift-guide": ["year-end-corporate-gift-box", "how-to-store-handmade-cookies", "office-group-order-guide"],
+    "how-to-store-handmade-cookies": ["how-to-choose-taichung-gift", "lunar-new-year-gift-guide", "christmas-gift-exchange-ideas"],
+    "how-to-choose-taichung-gift": ["how-to-store-handmade-cookies", "year-end-corporate-gift-box", "wedding-favor-snack-budget"],
+    "office-group-order-guide": ["christmas-gift-exchange-ideas", "wedding-favor-snack-budget", "how-to-store-handmade-cookies"],
+    "wedding-favor-snack-budget": ["office-group-order-guide", "how-to-choose-taichung-gift", "how-to-store-handmade-cookies"],
+}
+
+def related(a, n=3):
+    by_slug = {o["slug"]: o for o in ARTICLES}
+    picks = [by_slug[s] for s in RELATED.get(a["slug"], []) if s in by_slug]
+    picks += [o for o in ARTICLES if o is not a and o not in picks]
+    return picks[:n]
+
 def mentions(a): return [p for p in PRODUCTS if name_re(p["slug"]).search(body_text(a)) or name_re(p["slug"]).search(a["title"])]
 def card(href, img, title, desc, alt=None):
     return f'<a class="jt" href="{href}"><img src="{img}" alt="{alt or title}" loading="lazy" width="600" height="600"><span class="jt-title">{title}</span><span class="jt-desc">{desc}</span></a>'
@@ -526,8 +550,8 @@ for p in PRODUCTS:
 
 # ---------------- 送禮指南 ----------------
 pre = ""
-g = head("台中伴手禮送禮指南｜送長輩、同事、客戶怎麼挑｜小小花手工烘焙坊",
-         "依送禮對象挑伴手禮：拜訪長輩選夏威夷豆塔提盒、辦公室分享選單片密封牛軋餅、企業贈禮選 12 入或 24 入禮盒。附份量建議與訂購方式。",
+g = head("台中伴手禮禮盒推薦與價格｜送長輩、同事、客戶怎麼挑｜小小花手工烘焙坊",
+         "台中伴手禮禮盒多少錢？夏威夷豆塔 10 入提盒 NT$390、12 入禮盒 NT$499、24 入豪華提盒 NT$999，牛軋餅 24 片 NT$288、40 片禮盒 NT$480。依送長輩、同事、客戶整理份量建議與訂購方式。",
          "gifts.html", graph(BRAND_LD, crumbs_ld([("首頁", ""), ("送禮指南", "gifts.html")])))
 g += header("gifts.html")
 rows = [("拜訪長輩、親友", "夏威夷豆塔 10 入粉色提盒", "NT$390", "macadamia-tart", "tart-box.jpg", "提盒拿著好看，豆塔一顆約 30 克，長輩吃也不會太大塊。"),
@@ -620,7 +644,7 @@ for a in ARTICLES:
   </div>
 </article>
 {(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">文中提到的點心</h2><div class="jt-list">' + "".join(card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}") for p in rel) + '</div></section>' if rel else '')(mentions(a))}
-<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">{"".join(card(f"{o['slug']}.html", f"../images/{o['img']}", o['title'], o['desc'], o.get('img_alt')) for o in [o for o in ARTICLES if o is not a][:3])}</div></section>
+<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">{"".join(card(f"{o['slug']}.html", f"../images/{o['img']}", o['title'], o['desc'], o.get('img_alt')) for o in related(a))}</div></section>
 """
     h += footer(path)
     pages[path] = h
@@ -668,7 +692,7 @@ pages["faq.html"] = fq
 _newest = max(a["date"] for a in ARTICLES)
 _base = max(_newest, SITE_UPDATED)
 LASTMOD = {"index.html": _base, "journal.html": _base}
-LASTMOD.update({f"journal/{a['slug']}.html": a["date"] for a in ARTICLES})
+LASTMOD.update({f"journal/{a['slug']}.html": a.get("updated", a["date"]) for a in ARTICLES})
 for path, html in pages.items():
     out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
 import re
