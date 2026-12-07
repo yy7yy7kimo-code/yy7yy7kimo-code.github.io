@@ -705,6 +705,9 @@ def _imgs(html):
     "".join(f"  <url><loc>{SITE}/{'' if p=='index.html' else p}</loc><lastmod>{max(LASTMOD.get(p, SITE_UPDATED), SITE_UPDATED) if not p.startswith('journal/') else LASTMOD[p]}</lastmod>"
             + "".join(f"<image:image><image:loc>{SITE}/images/{i}</image:loc></image:image>" for i in _imgs(html)[:10]) + "</url>\n"
             for p, html in pages.items()) + "</urlset>\n", encoding="utf-8")
+# sitemap.txt：純文字版網址清單（每行一個網址）。Search Console 對 sitemap.xml 一直顯示「無法擷取」，
+# 多交一份最簡單的格式當備案。
+(ROOT / "sitemap.txt").write_text("".join(f"{SITE}/{'' if p=='index.html' else p}\n" for p in pages), encoding="utf-8")
 # robots.txt 放在 repo 根目錄（網域根目錄才有效），這裡不再產生。
 
 # llms.txt：給 ChatGPT、Perplexity 等 AI 搜尋讀的網站摘要（https://llmstxt.org 格式）
