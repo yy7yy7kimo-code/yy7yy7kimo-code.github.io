@@ -71,7 +71,7 @@ PRODUCTS = [
   dict(slug="salted-nougat", name="鹽牛軋餅", tagline="帶一點鹽香的牛軋夾心",
        img="salt-nougat.jpg", gallery=[],
        intro="酥香餅乾夾入牛軋糖，帶一點鹽香，不會太甜。單片獨立包裝。",
-       detail=["單片獨立包裝。", "想一次嚐多種口味，可以和杏仁船餅、單顆豆塔一起搭配。"],
+       detail=["單片獨立包裝。", "份量試算：50 份 NT$600、100 份 NT$1,200（每片 NT$12）。", "想一次嚐多種口味，可以和杏仁船餅、單顆豆塔一起搭配。"],
        options=[("單片", 12, sp(1005122348))],
        keep="收到後請放在陰涼乾燥處，開封後盡快食用。實際保存期限以包裝標示為準。",
        good_for="婚禮小物、團購分送",
@@ -87,6 +87,11 @@ FAQ = [
   ("運費怎麼算？", "運費依蝦皮結帳時選的物流方式計算，例如萊爾富取貨 NT$50、7-ELEVEN 取貨 NT$60，宅配依重量計價，實際金額以蝦皮結帳畫面為準。"),
   ("收到不滿意可以退貨嗎？", "可以。收到商品覺得不滿意，只要在保存期限內把商品寄回，我們直接退款。"),
   ("禮盒需要另外包裝嗎？", "不用。夏威夷豆塔有粉色提盒和禮盒，牛軋餅 40 片附禮盒和提袋，收到就能直接送人。"),
+  ("有哪些商品？價格多少？", "夏威夷豆塔 10 入粉色提盒 NT$390、12 入禮盒 NT$499、24 入豪華提盒 NT$999、單顆 NT$39；牛軋餅 16 片 NT$192、24 片 NT$288、40 片禮盒附提袋 NT$480；杏仁船餅單片 NT$18、40 片附禮盒 NT$560；鹽牛軋餅單片 NT$12。價格以蝦皮賣場頁面為準。"),
+  ("可以先買單顆試吃嗎？", "可以。夏威夷豆塔有單顆獨立包裝 NT$39，杏仁船餅單片 NT$18，鹽牛軋餅單片 NT$12，可以各買幾個先嚐再決定送禮的份量。"),
+  ("婚禮小物推薦哪一款？", "推薦單片或單顆獨立包裝的品項：鹽牛軋餅 NT$12、杏仁船餅 NT$18、夏威夷豆塔單顆 NT$39。拿了就能走，不用另外分裝。100 份鹽牛軋餅約 NT$1,200。"),
+  ("杏仁船餅買多少比較划算？", "買 40 片以上每片 NT$14，40 片一盒 NT$560 附禮盒；單買一片是 NT$18。"),
+  ("過年送禮什麼時候要訂？", "2027 除夕是 2/5（星期五），春節連假 2/4～2/10。建議 1 月中旬前預購，並在訂單備註寫上希望收到的日期；送客戶的禮盒最好在 1/21～1/28 送到。"),
   ("台中有什麼適合送禮的伴手禮？", "如果要送長輩或拜訪親友，夏威夷豆塔提盒最體面；送同事、辦公室分享，單片密封的牛軋餅最方便。兩種都是小小花在台中每天手工現烤。"),
 ]
 
@@ -381,6 +386,11 @@ def related(a, n=3):
     picks += [o for o in ARTICLES if o is not a and o not in picks]
     return picks[:n]
 
+def read_more(slugs, pre=""):
+    by = {a["slug"]: a for a in ARTICLES}
+    picks = [by[s] for s in slugs if s in by]
+    return '<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">' + "".join(
+        card(f"{pre}journal/{a['slug']}.html", f"{pre}images/{a['img']}", a['title'], a['desc'], a.get('img_alt')) for a in picks) + '</div></section>\n'
 def mentions(a): return [p for p in PRODUCTS if name_re(p["slug"]).search(body_text(a)) or name_re(p["slug"]).search(a["title"])]
 def card(href, img, title, desc, alt=None):
     return f'<a class="jt" href="{href}"><img src="{img}" alt="{alt or title}" loading="lazy" width="600" height="600"><span class="jt-title">{title}</span><span class="jt-desc">{desc}</span></a>'
@@ -575,6 +585,19 @@ g += """
     </div>
   </article>
 """ for who, pick, price, slug, im, why in rows) + f"""</section>
+<section class="board board-page" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="board-head"><h2 id="price-h">全部禮盒與價格一覽</h2><p>價格以蝦皮賣場頁面為準</p></div>
+    <div class="menu-grid">
+{menu_board(pre, "h3")}
+    </div>
+  </div>
+</section>
+<section class="wrap pd-more">
+  <div><h2>平常送禮：提早 3 天</h2><p>每天手工現烤、每日限量，蝦皮下單後 3 天內出貨。送禮日前至少 3 天下單，再加上運送時間。</p></div>
+  <div><h2>數量多：提早一週</h2><p>公司送客戶、團購一次訂幾十盒，建議提早一週在蝦皮聊聊，確認產能和出貨日。</p></div>
+  <div><h2>過年送禮：1 月中旬前</h2><p>2027 除夕是 2/5，建議 1 月中旬前預購並備註希望收到的日期。<a class="text-link" href="journal/lunar-new-year-gift-guide.html">看過年送禮時程表</a></p></div>
+</section>
 <section class="note-band">
   <div class="wrap note">
     <p class="note-big">數量多？<br>先聊聊再下單。</p>
@@ -583,6 +606,7 @@ g += """
   </div>
 </section>
 """
+g += read_more(["how-to-choose-taichung-gift", "year-end-corporate-gift-box", "office-group-order-guide"])
 g += footer("gifts.html")
 pages["gifts.html"] = g
 
@@ -680,18 +704,20 @@ ab += footer("about.html")
 pages["about.html"] = ab
 
 # ---------------- 常見問題 ----------------
-fq = head("常見問題｜出貨、保存、大量訂購｜小小花手工烘焙坊", "小小花手工烘焙坊常見問題：在哪裡買、多久出貨、可以大量訂購嗎、牛軋餅保存多久、禮盒需要另外包裝嗎。",
+fq = head("常見問題｜價格、出貨、保存、大量訂購｜小小花手工烘焙坊", "小小花手工烘焙坊常見問題：商品價格、在哪裡買、多久出貨、可以試吃嗎、婚禮小物推薦、過年送禮什麼時候訂、牛軋餅保存多久、運費與退貨。",
           "faq.html", graph(faq_ld(FAQ), crumbs_ld([("首頁", ""), ("常見問題", "faq.html")])))
 fq += header("faq.html")
 fq += """<section class="page-head wrap"><h1>常見問題</h1><p>找不到答案，歡迎在蝦皮聊聊或 Facebook 粉絲頁私訊。</p></section>
-<section class="wrap-narrow faq">""" + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ) + "</section>\n"
+<section class="wrap-narrow faq">""" + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ) + "</section>\n" + read_more(["lunar-new-year-gift-guide", "how-to-store-handmade-cookies", "wedding-favor-snack-budget"])
 fq += footer("faq.html")
 pages["faq.html"] = fq
 
 # ---------------- 輸出 ----------------
 _newest = max(a["date"] for a in ARTICLES)
 _base = max(_newest, SITE_UPDATED)
-LASTMOD = {"index.html": _base, "journal.html": _base}
+LASTMOD = {"index.html": _base, "journal.html": _base,
+           # 個別頁面內容有改時，在這裡記日期
+           "gifts.html": "2026-12-07", "faq.html": "2026-12-07", "products/salted-nougat.html": "2026-12-07"}
 LASTMOD.update({f"journal/{a['slug']}.html": a.get("updated", a["date"]) for a in ARTICLES})
 for path, html in pages.items():
     out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
