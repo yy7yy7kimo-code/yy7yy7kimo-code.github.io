@@ -58,7 +58,11 @@ PRODUCTS = [
        keep="保存期限 15 天。收到後請放在陰涼乾燥處，開封後盡快食用。",
        good_for="辦公室分享、團購、拜訪親友",
        seo_title="台中牛軋餅｜蔥香餅皮夾牛軋・單片密封 16・24・40 片",
-       seo_desc="台中手工牛軋餅：鹹香蔥餅皮夾 Q 軟牛軋糖，甜鹹剛好、單片密封。16 片 NT$192、24 片 NT$288、40 片禮盒附提袋 NT$480，保存期限 15 天。台中手工現烤，蝦皮下單 3 天內出貨。"),
+       seo_desc="台中手工牛軋餅：鹹香蔥餅皮夾 Q 軟牛軋糖，甜鹹剛好、單片密封。16 片 NT$192、24 片 NT$288、40 片禮盒附提袋 NT$480，保存期限 15 天。台中手工現烤，蝦皮下單 3 天內出貨。",
+       video=dict(src="media/nougat-cracker.mp4", poster="nougat-video-poster.jpg", w=1104, h=832, h2="牛軋餅示意影片",
+                  name="台中牛軋餅：蔥香餅皮夾 Q 軟牛軋（AI 示意影片）",
+                  desc="AI 製作的牛軋餅示意影片：鹹香蔥餅皮夾進軟 Q 牛軋，甜鹹剛好。實際商品外觀以上方照片與包裝為準。",
+                  date="2026-12-10", dur="PT10S")),
   dict(slug="almond-boat", name="杏仁船餅", tagline="焦糖杏仁片鋪滿小船",
        img="almond-photo.jpg", gallery=["almond.jpg"],
        intro="船型的餅乾底，鋪上滿滿焦糖杏仁片，烤到香脆。單片獨立包裝，配一杯熱茶剛好。",
@@ -76,7 +80,11 @@ PRODUCTS = [
        keep="收到後請放在陰涼乾燥處，開封後盡快食用。實際保存期限以包裝標示為準。",
        good_for="婚禮小物、團購分送",
        seo_title="台中鹽牛軋餅｜單片包裝・婚禮小物與團購",
-       seo_desc="鹽牛軋餅：酥香餅乾夾牛軋糖，帶一點鹽香不會太甜，單片獨立包裝 NT$12。適合婚禮小物、團購分送。台中手工現烤，蝦皮下單 3 天內出貨。"),
+       seo_desc="鹽牛軋餅：酥香餅乾夾牛軋糖，帶一點鹽香不會太甜，單片獨立包裝 NT$12。適合婚禮小物、團購分送。台中手工現烤，蝦皮下單 3 天內出貨。",
+       video=dict(src="media/salted-nougat.mp4", poster="salt-nougat-video-poster.jpg", w=640, h=1392, h2="鹽牛軋餅示意影片",
+                  name="台中鹽牛軋餅：酥香餅乾夾牛軋（AI 示意影片）",
+                  desc="AI 製作的鹽牛軋餅示意影片：酥香餅乾夾入牛軋，帶一點鹽香、不會太甜。實際商品外觀以上方照片與包裝為準。",
+                  date="2026-12-10", dur="PT10S")),
 ]
 
 FAQ = [
@@ -235,7 +243,7 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "7"
+CSS_V = "8"
 
 SITE_UPDATED = "2026-12-02"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
@@ -564,7 +572,7 @@ for p in PRODUCTS:
   <div><h2>出貨</h2><p>每天手工現烤、每日限量，蝦皮下單後 3 天內出貨。需要指定日期請在訂單備註寫明。</p></div>
 </section>
 {f'<section class="wrap pd-gal">{gal}</section>' if gal else ''}
-{f"""<section class="wrap pd-video"><h2 class="sec-h">看看怎麼做</h2><video controls playsinline preload="none" poster="../images/{v['poster']}" width="540" height="960"><source src="../{v['src']}" type="video/mp4"></video><p class="small">{v['desc']}</p></section>""" if v else ''}
+{f"""<section class="wrap pd-video"><h2 class="sec-h">{v.get('h2', '看看怎麼做')}</h2><video{' class="wide"' if v.get('w', 540) > v.get('h', 960) else ''} controls playsinline preload="none" poster="../images/{v['poster']}" width="{v.get('w', 540)}" height="{v.get('h', 960)}"><source src="../{v['src']}" type="video/mp4"></video><p class="small">{v['desc']}</p></section>""" if v else ''}
 {(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">' + "".join(card(f"../journal/{a['slug']}.html", f"../images/{a['img']}", a['title'], a['desc'], a.get('img_alt')) for a in rel) + '</div></section>' if rel else '')([a for a in ARTICLES if p in mentions(a)][:3])}
 <section class="wrap journal-teaser"><h2 class="sec-h">也可以搭配</h2><div class="jt-list">{others}</div></section>
 """
@@ -730,8 +738,8 @@ _newest = max(a["date"] for a in ARTICLES)
 _base = max(_newest, SITE_UPDATED)
 LASTMOD = {"index.html": _base, "journal.html": _base,
            # 個別頁面內容有改時，在這裡記日期
-           "gifts.html": "2026-12-07", "faq.html": "2026-12-07", "products/salted-nougat.html": "2026-12-08",
-           "products/nougat-cracker.html": "2026-12-08", "products/almond-boat.html": "2026-12-08"}
+           "gifts.html": "2026-12-07", "faq.html": "2026-12-07", "products/salted-nougat.html": "2026-12-10",
+           "products/nougat-cracker.html": "2026-12-10", "products/almond-boat.html": "2026-12-08"}
 LASTMOD.update({f"journal/{a['slug']}.html": a.get("updated", a["date"]) for a in ARTICLES})
 for path, html in pages.items():
     out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
@@ -741,9 +749,18 @@ def _imgs(html):
     for m in re.findall(r'<img src="(?:\.\./)*images/([^"]+)"', html):
         if m != "logo.jpg" and m not in seen: seen.append(m)
     return seen
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+from html import escape as _esc
+def _vids(path):
+    for pr in PRODUCTS:
+        v = pr.get("video")
+        if v and path == f"products/{pr['slug']}.html":
+            return (f"<video:video><video:thumbnail_loc>{SITE}/images/{v['poster']}</video:thumbnail_loc><video:title>{_esc(v['name'])}</video:title>"
+                    f"<video:description>{_esc(v['desc'])}</video:description><video:content_loc>{SITE}/{v['src']}</video:content_loc>"
+                    f"<video:duration>{int(v['dur'][2:-1])}</video:duration><video:publication_date>{v['date']}T09:00:00+08:00</video:publication_date></video:video>")
+    return ""
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' +
     "".join(f"  <url><loc>{SITE}/{'' if p=='index.html' else p}</loc><lastmod>{max(LASTMOD.get(p, SITE_UPDATED), SITE_UPDATED) if not p.startswith('journal/') else LASTMOD[p]}</lastmod>"
-            + "".join(f"<image:image><image:loc>{SITE}/images/{i}</image:loc></image:image>" for i in _imgs(html)[:10]) + "</url>\n"
+            + "".join(f"<image:image><image:loc>{SITE}/images/{i}</image:loc></image:image>" for i in _imgs(html)[:10]) + _vids(p) + "</url>\n"
             for p, html in pages.items()) + "</urlset>\n", encoding="utf-8")
 # sitemap.txt：純文字版網址清單（每行一個網址）。Search Console 對 sitemap.xml 一直顯示「無法擷取」，
 # 多交一份最簡單的格式當備案。
