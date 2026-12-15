@@ -251,3 +251,7 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 .post-body a{color:var(--rose);text-underline-offset:4px}
 @media (max-width:720px){.pd-video{padding-left:16px;padding-right:16px}}
 .journal-teaser+.journal-teaser,.pd-video+.journal-teaser,.post+.journal-teaser{margin-top:48px}
+.pd-qa{padding:48px 24px 0;max-width:1120px}
+.pd-qa .sec-h{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.pd-qa p{max-width:720px;color:var(--ink-2);margin:0}
+@media (max-width:720px){.pd-qa{padding-left:16px;padding-right:16px}}

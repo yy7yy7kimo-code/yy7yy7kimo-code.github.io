@@ -57,6 +57,13 @@ PRODUCTS = [
        options=[("16 片", 192, sp(2547801)), ("24 片", 288, sp(2547801)), ("40 片禮盒附提袋", 480, sp(2547801))],
        keep="保存期限 15 天。收到後請放在陰涼乾燥處，開封後盡快食用。",
        good_for="辦公室分享、團購、拜訪親友",
+       h1="台中牛軋餅",
+       qa=[("牛軋餅 16、24、40 片怎麼選？",
+            ["三種規格每片都是 NT$12，差在份量和包裝。16 片 NT$192，適合自己吃、小家庭，或 200 元內的交換禮物；24 片 NT$288，適合帶到辦公室和同事分著吃；40 片 NT$480 附禮盒和提袋，拜訪親友、送禮不用再另外包裝。"]),
+           ("台中牛軋餅可以放多久？",
+            ["牛軋餅保存期限 15 天，常溫保存，收到後放在陰涼乾燥處，避開陽光直射，開封後盡快吃完。每片單獨密封，分送出去也不怕受潮。"]),
+           ("在哪裡買小小花的牛軋餅？",
+            ["請到蝦皮賣場「小小花手工烘焙」下單。小小花在台中每天手工現烤、每日限量，下單後 3 天內出貨；數量多或需要指定日期，請先在蝦皮聊聊詢問。"])],
        seo_title="台中牛軋餅｜蔥香餅皮夾牛軋・單片密封 16・24・40 片",
        seo_desc="台中手工牛軋餅：鹹香蔥餅皮夾 Q 軟牛軋糖，甜鹹剛好、單片密封。16 片 NT$192、24 片 NT$288、40 片禮盒附提袋 NT$480，保存期限 15 天。台中手工現烤，蝦皮下單 3 天內出貨。",
        video=dict(src="media/nougat-cracker-promo.mp4", poster="nougat-promo-poster.jpg", w=1080, h=1920, h2="牛軋餅介紹影片",
@@ -256,7 +263,7 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "8"
+CSS_V = "9"
 
 SITE_UPDATED = "2026-12-02"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
@@ -568,7 +575,7 @@ for p in PRODUCTS:
 <section class="wrap pd">
   <figure class="pd-photo"><img src="../images/{p['img']}" alt="{p['name']}，{p['tagline']}" width="900" height="900"></figure>
   <div class="pd-text">
-    <h1>{p['name']}</h1>
+    <h1>{p.get('h1', p['name'])}</h1>
     <p class="pd-tag">{p['tagline']}</p>
     <p class="pd-intro">{p['intro']}</p>
     <ul class="pd-points">{''.join(f'<li>{d}</li>' for d in p['detail'])}</ul>
@@ -584,7 +591,7 @@ for p in PRODUCTS:
   <div><h2>保存方式</h2><p>{p['keep']}</p></div>
   <div><h2>出貨</h2><p>每天手工現烤、每日限量，蝦皮下單後 3 天內出貨。需要指定日期請在訂單備註寫明。</p></div>
 </section>
-{f'<section class="wrap pd-gal">{gal}</section>' if gal else ''}
+{''.join(f'<section class="wrap pd-qa"><h2 class="sec-h">{q}</h2>' + ''.join(f'<p>{t}</p>' for t in ans) + '</section>' for q, ans in p.get('qa', []))}{f'<section class="wrap pd-gal">{gal}</section>' if gal else ''}
 {f"""<section class="wrap pd-video"><h2 class="sec-h">{v.get('h2', '看看怎麼做')}</h2><video{' class="wide"' if v.get('w', 540) > v.get('h', 960) else ''} controls playsinline preload="none" poster="../images/{v['poster']}" width="{v.get('w', 540)}" height="{v.get('h', 960)}"><source src="../{v['src']}" type="video/mp4"></video><p class="small">{v['desc']}</p></section>""" if v else ''}
 {(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">' + "".join(card(f"../journal/{a['slug']}.html", f"../images/{a['img']}", a['title'], a['desc'], a.get('img_alt')) for a in rel) + '</div></section>' if rel else '')([a for a in ARTICLES if p in mentions(a)][:3])}
 <section class="wrap journal-teaser"><h2 class="sec-h">也可以搭配</h2><div class="jt-list">{others}</div></section>
@@ -752,7 +759,7 @@ _base = max(_newest, SITE_UPDATED)
 LASTMOD = {"index.html": _base, "journal.html": _base,
            # 個別頁面內容有改時，在這裡記日期
            "gifts.html": "2026-12-07", "faq.html": "2026-12-07", "products/salted-nougat.html": "2026-12-10",
-           "products/nougat-cracker.html": "2026-12-10", "products/almond-boat.html": "2026-12-08"}
+           "products/nougat-cracker.html": "2026-12-15", "products/almond-boat.html": "2026-12-08"}
 LASTMOD.update({f"journal/{a['slug']}.html": a.get("updated", a["date"]) for a in ARTICLES})
 for path, html in pages.items():
     out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
