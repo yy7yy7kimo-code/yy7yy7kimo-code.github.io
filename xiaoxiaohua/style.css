@@ -255,3 +255,7 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 .pd-qa .sec-h{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
 .pd-qa p{max-width:720px;color:var(--ink-2);margin:0}
 @media (max-width:720px){.pd-qa{padding-left:16px;padding-right:16px}}
+.post-buy{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--rose-soft);font-size:15px;line-height:1.7;color:var(--ink)}
+.post-buy a{color:var(--rose);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.jt-wrap{display:flex;flex-direction:column;gap:12px}
+.jt-buy{align-self:flex-start;min-height:44px;padding:0 20px;font-size:15px}

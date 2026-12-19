@@ -40,6 +40,7 @@ PRODUCTS = [
        detail=["塔皮與內餡每天手工製作，小量出爐。",
                "禮盒有粉色提盒與粉綠色禮盒兩種，送人不用再另外包裝。",
                "單顆獨立包裝也有，適合先試吃、婚禮小物或團購分送。"],
+       buy=sp(134098),  # 文章導流用：10入/4入這個賣場頁評價最多、3 天內出貨（豪華提盒 51524156 備貨 15 天，不導這頁）
        options=[("10 入粉色提盒", 390, sp(51524156)), ("12 入禮盒", 499, sp(134073)),
                 ("24 入豪華提盒", 999, sp(51524156)), ("單顆獨立包裝", 39, sp(1665727))],
        keep="收到後請放在陰涼乾燥處，避免陽光直射，並盡早享用。實際保存期限以包裝標示為準。",
@@ -263,7 +264,7 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "9"
+CSS_V = "10"
 
 SITE_UPDATED = "2026-12-02"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
@@ -435,6 +436,15 @@ def read_more(slugs, pre=""):
 def mentions(a): return [p for p in PRODUCTS if name_re(p["slug"]).search(body_text(a)) or name_re(p["slug"]).search(a["title"])]
 def card(href, img, title, desc, alt=None):
     return f'<a class="jt" href="{href}"><img src="{img}" alt="{alt or title}" loading="lazy" width="600" height="600"><span class="jt-title">{title}</span><span class="jt-desc">{desc}</span></a>'
+
+# 文章頁導流：開頭一行直接連到蝦皮商品頁，文末商品卡下方加「到蝦皮買」（2026-12-19）
+def buy_bar(rel):
+    if not rel: return ""
+    links = "・".join(f'<a href="{p.get("buy", p["options"][0][2])}" rel="noopener">{p["name"]}</a>' for p in rel)
+    return f'    <p class="post-buy">文中提到的點心，蝦皮直接買：{links}</p>'
+def buy_card(p):
+    return (f'<div class="jt-wrap">' + card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}")
+            + f'<a class="btn jt-buy" href="{p.get("buy", p["options"][0][2])}" rel="noopener">到蝦皮買{p["name"]}</a></div>')
 
 # ---------------- 首頁 ----------------
 pre = ""
@@ -701,6 +711,7 @@ for a in ARTICLES:
     <h1>{a['title']}</h1>
     <p class="post-lead">{a['desc']}</p>
     <p class="post-date">{int(a['date'][:4])} 年 {int(a['date'][5:7])} 月 {int(a['date'][8:])} 日</p>
+{buy_bar(mentions(a))}
   </header>
   <figure class="post-photo wrap-narrow"><img src="../images/{a['img']}" alt="{a.get('img_alt', a['title'])}" width="900" height="900" fetchpriority="high"></figure>
   <div class="post-body wrap-narrow">
@@ -708,7 +719,7 @@ for a in ARTICLES:
     <p class="post-cta"><a class="btn" href="{SHOP}" rel="noopener">到蝦皮賣場看看</a></p>
   </div>
 </article>
-{(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">文中提到的點心</h2><div class="jt-list">' + "".join(card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}") for p in rel) + '</div></section>' if rel else '')(mentions(a))}
+{(lambda rel: f'<section class="wrap journal-teaser"><h2 class="sec-h">文中提到的點心</h2><div class="jt-list">' + "".join(buy_card(p) for p in rel) + '</div></section>' if rel else '')(mentions(a))}
 <section class="wrap journal-teaser"><h2 class="sec-h">延伸閱讀</h2><div class="jt-list">{"".join(card(f"{o['slug']}.html", f"../images/{o['img']}", o['title'], o['desc'], o.get('img_alt')) for o in related(a))}</div></section>
 """
     h += footer(path)
