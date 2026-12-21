@@ -259,3 +259,11 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 .post-buy a{color:var(--rose);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .jt-wrap{display:flex;flex-direction:column;gap:12px}
 .jt-buy{align-self:flex-start;min-height:44px;padding:0 20px;font-size:15px}
+/* 比較表（2026-12-21） */
+.cmp{padding:48px 24px 8px;max-width:1120px}
+.cmp .sec-h{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cmp table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid rgba(0,0,0,.12);padding:10px 12px;text-align:left;vertical-align:top}
+.cmp thead th{font-weight:700;background:rgba(0,0,0,.04)}
+@media (max-width:720px){.cmp{padding-left:16px;padding-right:16px}}

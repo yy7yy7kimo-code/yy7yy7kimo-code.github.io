@@ -41,7 +41,7 @@ PRODUCTS = [
                "禮盒有粉色提盒與粉綠色禮盒兩種，送人不用再另外包裝。",
                "單顆獨立包裝也有，適合先試吃、婚禮小物或團購分送。"],
        buy=sp(134098),  # 文章導流用：10入/4入這個賣場頁評價最多、3 天內出貨（豪華提盒 51524156 備貨 15 天，不導這頁）
-       options=[("10 入粉色提盒", 390, sp(51524156)), ("12 入禮盒", 499, sp(134073)),
+       options=[("10 入粉色提盒", 390, sp(134098)), ("12 入禮盒", 499, sp(134073)),
                 ("24 入豪華提盒", 999, sp(51524156)), ("單顆獨立包裝", 39, sp(1665727))],
        keep="收到後請放在陰涼乾燥處，避免陽光直射，並盡早享用。實際保存期限以包裝標示為準。",
        good_for="拜訪長輩、節日送禮、彌月、企業贈禮",
@@ -264,9 +264,9 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "10"
+CSS_V = "11"
 
-SITE_UPDATED = "2026-12-02"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
+SITE_UPDATED = "2026-12-21"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
 def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", published=None, modified=None):
     url = f"{SITE}/{'' if path=='index.html' else path}"
@@ -406,6 +406,38 @@ def menu_board(pre, heading_level="h2"):
 
 pages = {}
 
+# 一張表比較 4 種點心（2026-12-21）：讓搜尋和 AI 助理能直接引用的比較表，資料全部來自 PRODUCTS。
+CMP = {"macadamia-tart": ("單顆獨立包裝，也有 10、12、24 入提盒禮盒", "約 NT$39～42"),
+       "nougat-cracker": ("單片密封，16、24 片紙盒，40 片禮盒附提袋", "NT$12"),
+       "almond-boat": ("單片獨立包裝，40 片附禮盒", "NT$14～18"),
+       "salted-nougat": ("單片獨立包裝", "NT$12")}
+def compare_table():
+    rows = "".join(f"""<tr><th scope="row"><a href="products/{p['slug']}.html">{p['name']}</a></th><td>{p['tagline']}</td><td>{CMP[p['slug']][0]}</td><td>{price_txt(p)}</td><td>{CMP[p['slug']][1]}</td><td>{'15 天' if p['slug'] == 'nougat-cracker' else '以包裝標示為準'}</td><td>{p['good_for']}</td></tr>""" for p in PRODUCTS)
+    return f"""<section class="wrap cmp" aria-labelledby="cmp-h">
+  <h2 id="cmp-h" class="sec-h">4 種點心怎麼選？一張表比較</h2>
+  <div class="cmp-scroll"><table>
+    <thead><tr><th scope="col">點心</th><th scope="col">口味</th><th scope="col">包裝</th><th scope="col">價格</th><th scope="col">每片／每顆約</th><th scope="col">保存期限</th><th scope="col">適合</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table></div>
+  <p class="small">全部常溫保存，台中每天手工現烤，蝦皮下單後 3 天內出貨。價格以蝦皮賣場頁面為準。</p>
+</section>"""
+
+# 每張照片實際拍到什麼（2026-12-21 依照片內容寫）。商品卡、圖庫用這裡的說明，不再只寫商品名。
+IMG_ALT = {
+    "hero.jpg": "木砧板上剛出爐的夏威夷豆塔，整顆夏威夷豆鋪滿塔皮",
+    "tart-board.jpg": "木砧板上的夏威夷豆塔，整顆夏威夷豆鋪滿塔皮",
+    "almond.jpg": "杏仁船餅和粉綠色禮盒",
+    "almond-photo.jpg": "木盤上的杏仁船餅，焦糖杏仁片鋪滿船型餅乾",
+    "nougat.jpg": "盤子上的牛軋餅，蔥花餅皮夾白色牛軋",
+    "nougat-close.jpg": "牛軋餅近拍，蔥花餅皮夾 Q 軟牛軋夾心",
+    "salt-nougat.jpg": "白盤上的鹽牛軋餅，酥香餅乾夾牛軋",
+    "tart-box.jpg": "夏威夷豆塔 10 入粉色提盒",
+    "tart-12.jpg": "夏威夷豆塔 12 入粉綠色禮盒",
+    "box24.jpg": "夏威夷豆塔 24 入豪華提盒",
+    "nougat-box.jpg": "單片密封的牛軋餅放在紅色紙盒",
+}
+def alt_of(img, fallback): return IMG_ALT.get(img, fallback)
+
 SHORT = {"macadamia-tart": "夏威夷豆塔", "nougat-cracker": "牛軋餅", "almond-boat": "杏仁船餅", "salted-nougat": "鹽牛軋餅"}
 def body_text(a): return "".join(v if isinstance(v, str) else "".join(v) for _, v in a["body"])
 import re
@@ -443,7 +475,7 @@ def buy_bar(rel):
     links = "・".join(f'<a href="{p.get("buy", p["options"][0][2])}" rel="noopener">{p["name"]}</a>' for p in rel)
     return f'    <p class="post-buy">文中提到的點心，蝦皮直接買：{links}</p>'
 def buy_card(p):
-    return (f'<div class="jt-wrap">' + card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}")
+    return (f'<div class="jt-wrap">' + card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}", alt_of(p['img'], p['name']))
             + f'<a class="btn jt-buy" href="{p.get("buy", p["options"][0][2])}" rel="noopener">到蝦皮買{p["name"]}</a></div>')
 
 # ---------------- 首頁 ----------------
@@ -552,9 +584,10 @@ mp += f"""
 {menu_board(pre)}
   </div>
 </section>
+{compare_table()}
 <section class="wrap prod-list">
 """ + "".join(f"""  <article class="prod">
-    <a href="products/{p['slug']}.html" class="prod-img"><img src="images/{p['img']}" alt="{p['name']}" loading="lazy" width="800" height="800"></a>
+    <a href="products/{p['slug']}.html" class="prod-img"><img src="images/{p['img']}" alt="{alt_of(p['img'], p['name'])}" loading="lazy" width="800" height="800"></a>
     <div class="prod-text">
       <h2><a href="products/{p['slug']}.html">{p['name']}</a></h2>
       <p class="prod-tag">{p['tagline']}</p>
@@ -577,9 +610,9 @@ for p in PRODUCTS:
     h = head(f"{p['seo_title']}｜小小花手工烘焙坊", p["seo_desc"],
              path, graph(product_ld(p), crumbs_ld([("首頁", ""), ("今日出爐", "menu.html"), (p['name'], path)]), *v_ld), og_img=p['img'])
     h += header(path)
-    gal = "".join(f'<img src="../images/{g}" alt="{p["name"]}" loading="lazy" width="600" height="600">' for g in p["gallery"])
+    gal = "".join(f'<img src="../images/{g}" alt="{alt_of(g, p["name"])}" loading="lazy" width="600" height="600">' for g in p["gallery"])
     opts = "".join(f'<li><span class="m-opt">{n}</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">NT${pr}</span><a class="btn btn-sm" href="{u}" rel="noopener">購買</a></li>' for n, pr, u in p["options"])
-    others = "".join(f'<a class="jt" href="{o["slug"]}.html"><img src="../images/{o["img"]}" alt="{o["name"]}" loading="lazy" width="600" height="600"><span class="jt-title">{o["name"]}</span><span class="jt-desc">{o["tagline"]}</span></a>' for o in PRODUCTS if o is not p)
+    others = "".join(f'<a class="jt" href="{o["slug"]}.html"><img src="../images/{o["img"]}" alt="{alt_of(o["img"], o["name"])}" loading="lazy" width="600" height="600"><span class="jt-title">{o["name"]}</span><span class="jt-desc">{o["tagline"]}</span></a>' for o in PRODUCTS if o is not p)
     h += f"""
 <nav class="crumbs wrap" aria-label="目前位置"><a href="../index.html">首頁</a> / <a href="../menu.html">今日出爐</a> / <span>{p['name']}</span></nav>
 <section class="wrap pd">
@@ -628,7 +661,7 @@ g += """
 </section>
 <section class="wrap gift-table">
 """ + "".join(f"""  <article class="gift">
-    <img src="images/{im}" alt="{pick}" loading="lazy" width="600" height="600">
+    <img src="images/{im}" alt="{alt_of(im, pick)}" loading="lazy" width="600" height="600">
     <div>
       <h2>{who}</h2>
       <p class="gift-pick"><a href="products/{slug}.html">{pick}</a><span>{price}</span></p>
@@ -769,7 +802,7 @@ _newest = max(a["date"] for a in ARTICLES)
 _base = max(_newest, SITE_UPDATED)
 LASTMOD = {"index.html": _base, "journal.html": _base,
            # 個別頁面內容有改時，在這裡記日期
-           "gifts.html": "2026-12-07", "faq.html": "2026-12-07", "products/salted-nougat.html": "2026-12-10",
+           "gifts.html": "2026-12-21", "faq.html": "2026-12-07", "products/salted-nougat.html": "2026-12-10",
            "products/nougat-cracker.html": "2026-12-15", "products/almond-boat.html": "2026-12-08"}
 LASTMOD.update({f"journal/{a['slug']}.html": a.get("updated", a["date"]) for a in ARTICLES})
 for path, html in pages.items():
