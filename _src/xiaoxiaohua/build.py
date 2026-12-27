@@ -36,7 +36,7 @@ NAV = [("index.html", "首頁"), ("menu.html", "今日出爐"), ("gifts.html", "
 PRODUCTS = [
   dict(slug="macadamia-tart", name="夏威夷豆塔", tagline="整顆夏威夷豆，一顆一顆排上塔皮",
        img="tart-board.jpg", gallery=["hero.jpg", "tart-box.jpg", "tart-12.jpg", "box24.jpg"],
-       intro="酥脆的塔皮裡是焦糖蔓越莓內餡，上面鋪滿整顆夏威夷豆，烤到表面微微金黃。單顆約 30 克，一口咬下是堅果香和塔皮的酥。",
+       intro="酥脆塔皮的下層鋪杏仁條和蔓越莓乾，最上面一顆一顆排滿整顆夏威夷豆，再淋上焦糖烤到微微金黃。單顆約 30 克，一口咬下是堅果香、蔓越莓的微酸和塔皮的酥。",
        detail=["塔皮與內餡每天手工製作，小量出爐。",
                "禮盒有粉色提盒與粉綠色禮盒兩種，送人不用再另外包裝。",
                "單顆獨立包裝也有，適合先試吃、婚禮小物或團購分送。"],
@@ -45,8 +45,17 @@ PRODUCTS = [
                 ("24 入豪華提盒", 999, sp(51524156)), ("單顆獨立包裝", 39, sp(1665727))],
        keep="收到後請放在陰涼乾燥處，避免陽光直射，並盡早享用。實際保存期限以包裝標示為準。",
        good_for="拜訪長輩、節日送禮、彌月、企業贈禮",
+       h1="夏威夷豆塔禮盒",
+       qa=[("夏威夷豆塔是什麼口味？",
+            ["塔皮下層是杏仁條和蔓越莓乾，最上面排滿整顆夏威夷豆，再淋一層焦糖烤香。吃起來是焦糖和堅果的香，蔓越莓帶一點微酸，塔皮酥脆，單顆約 30 克。"]),
+           ("10 入、12 入、24 入怎麼選？",
+            ["10 入粉色提盒 NT$390，適合拜訪長輩、一個家庭分著吃；12 入禮盒 NT$499，外盒比較正式，適合送客戶；24 入豪華提盒 NT$999，份量最大，適合特別要道謝的對象，準備時間比較長，要指定日期請先在蝦皮聊聊確認。想先嚐嚐看，可以買單顆 NT$39。"]),
+           ("夏威夷豆塔可以放多久？",
+            ["常溫保存，收到後放在陰涼乾燥處，避開陽光直射和高溫的車內。實際保存期限以包裝標示為準，送禮記得把收到的日期算進去。"]),
+           ("在哪裡買小小花的夏威夷豆塔？",
+            ["請到蝦皮賣場「小小花手工烘焙」下單。小小花在台中每天手工現烤、每日限量，下單後 3 天內出貨；過年前訂單多，建議 1 月中旬前預購，並在訂單備註寫上希望收到的日期。"])],
        seo_title="夏威夷豆塔禮盒｜台中手工伴手禮 10入・12入・24入",
-       seo_desc="台中手工夏威夷豆塔，整顆夏威夷豆鋪滿酥脆塔皮、焦糖蔓越莓內餡，單顆約 30 克。10 入提盒 NT$390、12 入禮盒 NT$499、24 入豪華提盒 NT$999，送禮不用另外包裝，蝦皮下單 3 天內出貨。",
+       seo_desc="台中手工夏威夷豆塔：塔皮下層杏仁條、蔓越莓乾，上面排滿整顆夏威夷豆再淋焦糖，單顆約 30 克。10 入提盒 NT$390、12 入禮盒 NT$499、24 入豪華提盒 NT$999，送禮不用另外包裝，蝦皮下單 3 天內出貨。",
        video=dict(src="media/tart-cafe.mp4", poster="tart-video-poster.jpg", name="小小花夏威夷豆塔：一顆一顆手工排上夏威夷豆",
                   desc="小小花手工烘焙坊的夏威夷豆塔，酥脆塔皮上一顆一顆排上整顆夏威夷豆，每天現烤、每日限量。", date="2026-11-13", dur="PT14S")),
   dict(slug="nougat-cracker", name="牛軋餅", tagline="蔥香餅皮夾 Q 軟牛軋",
@@ -112,6 +121,33 @@ FAQ = [
 ]
 
 ARTICLES = [
+  dict(slug="macadamia-tart-flavor-guide", date="2026-12-27", title="夏威夷豆塔是什麼口味？內餡、吃法和禮盒怎麼選",
+       desc="夏威夷豆塔是什麼口味？小小花的豆塔下層杏仁條、蔓越莓乾，上面排滿整顆夏威夷豆再淋焦糖，單顆約 30 克。一張表看 10 入、12 入、24 入、單顆的價格和適合對象。",
+       img="tart-board.jpg", img_alt="木砧板上的夏威夷豆塔，整顆夏威夷豆鋪滿塔皮",
+       body=[("p", "一句話回答：小小花的夏威夷豆塔，是酥脆塔皮裡先鋪杏仁條和蔓越莓乾，最上面一顆一顆排滿整顆夏威夷豆，再淋上焦糖烤香，吃起來是堅果香、焦糖香，加一點蔓越莓的微酸。"),
+             ("h2", "夏威夷豆塔的內餡有哪幾層"),
+             ("ol", ["塔皮：手工做的酥脆塔殼，撐住整顆豆塔", "下層：杏仁條和蔓越莓乾，杏仁條增加香脆，蔓越莓乾帶出微酸", "上層：整顆夏威夷豆一顆一顆排滿，不是切碎的豆子", "最後：淋上焦糖，烤到表面微微金黃"]),
+             ("p", "單顆約 30 克，大約兩三口吃完。整顆夏威夷豆咬下去是脆的，焦糖把豆子和塔皮黏在一起，不會一咬就散。"),
+             ("h2", "吃起來是什麼味道"),
+             ("ul", ["香：夏威夷豆和杏仁條烤過的堅果香，加上焦糖香", "酸：蔓越莓乾的微酸，讓整顆吃起來不膩", "口感：豆子脆、焦糖微黏、塔皮酥，三種口感一起"]),
+             ("h2", "怎麼吃最好吃"),
+             ("ul", ["配無糖的熱茶或黑咖啡，焦糖香更明顯", "放常溫吃就好，不用冰；冰過焦糖會變硬", "天氣熱或剛從車上拿下來，先放在陰涼處一下再拆"]),
+             ("h2", "10 入、12 入、24 入、單顆怎麼選"),
+             ("table", [["規格", "價格", "適合"],
+                        ["單顆獨立包裝", "NT$39", "先試吃、婚禮小物、湊交換禮物"],
+                        ["10 入粉色提盒", "NT$390", "拜訪長輩、一個家庭分著吃"],
+                        ["12 入禮盒", "NT$499", "送客戶、比較正式的場合"],
+                        ["24 入豪華提盒", "NT$999", "重要客戶、特別要道謝的對象"]]),
+             ("p", "價格以蝦皮賣場頁面為準，不含運費。24 入豪華提盒準備時間比較長，要在特定日期送到，請先在蝦皮聊聊確認出貨日。"),
+             ("h2", "過年送夏威夷豆塔，什麼時候要訂"),
+             ("p", "2027 年除夕是 2/5，春節連假 2/4～2/10。過年前訂單最多，建議 1 月中旬前預購，在訂單備註寫上希望收到的日期。送客戶最好 1/21～1/28 送到，拜訪長輩 2/3 前收到。完整時程可以看<a href=\"lunar-new-year-gift-guide.html\">過年送禮時程表</a>。"),
+             ("h2", "常見問題"),
+             ("h3", "夏威夷豆塔可以放多久？"),
+             ("p", "常溫保存，放在陰涼乾燥處，避開陽光直射。實際保存期限以包裝標示為準，送禮記得把收到的日期算進去。"),
+             ("h3", "有原味或其他口味嗎？"),
+             ("p", "目前小小花的夏威夷豆塔就是這一種：杏仁條、蔓越莓乾、整顆夏威夷豆和焦糖。想先確認喜不喜歡，可以先買幾顆單顆的試吃。"),
+             ("h3", "在哪裡買？"),
+             ("p", "請到蝦皮賣場「小小花手工烘焙」下單。小小花在台中每天手工現烤、每日限量，下單後 3 天內出貨。")]),
   dict(slug="wedding-favor-snack-budget", date="2026-12-02", title="婚禮小物、迎賓點心怎麼挑？單片包裝 12～39 元的預算算法",
        desc="婚禮小物、迎賓點心、喜宴桌上小禮，送單片包裝的手工點心最省事。用 12、18、39 元三種單價，算出 50 人、100 人各要多少預算。",
        img="salt-nougat.jpg", img_alt="單片獨立包裝的鹽牛軋餅，適合當婚禮小物",
@@ -131,11 +167,12 @@ ARTICLES = [
              ("p", "放在陰涼乾燥處，避開陽光直射和高溫的車內。保存期限以包裝標示為準，婚禮前太早收到的話，可以在備註指定出貨日。"),
              ("h2", "也可以搭配其他規格"),
              ("p", "親友長輩想要一份比較有份量的，可以另外挑夏威夷豆塔提盒，或看<a href=\"../gifts.html\">送禮指南</a>依對象挑選。分給賓客的小物，則用單片包裝最方便。")]),
-  dict(slug="christmas-gift-exchange-ideas", date="2026-12-01", updated="2026-12-15", title="交換禮物 300 元送什麼？200～500 元聖誕點心選法",
-       desc="交換禮物 300 元、200 元送什麼？整理 200～300 元、500 元的手工點心組合和實際金額，牛軋餅 24 片 NT$288、單顆豆塔湊一份也行，再看包裝、保存和 12/25 前要什麼時候下單。",
+  dict(slug="christmas-gift-exchange-ideas", date="2026-12-01", updated="2026-12-27", title="交換禮物 300 元送什麼？尾牙、聖誕 200～500 元點心選法",
+       desc="交換禮物 300 元、200 元送什麼？尾牙、聖誕都適用：整理 200～300 元、500 元的手工點心組合和實際金額，牛軋餅 24 片 NT$288、單顆豆塔湊一份也行，再看包裝、保存和什麼時候下單。",
        img="tart-box.jpg", img_alt="粉色提盒裝的夏威夷豆塔，適合當聖誕交換禮物",
-       body=[("h2", "交換禮物為什麼適合送點心"),
-             ("p", "聖誕節交換禮物，最怕抽到的人用不到。點心是大家都能吃、吃完不佔空間的選擇，不用猜對方喜好，也不用擔心尺寸、顏色。挑單片包裝、外盒好看的手工點心，拆開那一刻就有過節的感覺。"),
+       body=[("p", "這篇的預算算法，1 月公司尾牙交換禮物一樣適用。要準備過年禮盒，可以直接看<a href=\"lunar-new-year-gift-guide.html\">2027 過年送禮時程表</a>；想知道夏威夷豆塔是什麼口味、禮盒怎麼選，看<a href=\"macadamia-tart-flavor-guide.html\">這篇介紹</a>。"),
+             ("h2", "交換禮物為什麼適合送點心"),
+             ("p", "聖誕節、尾牙交換禮物，最怕抽到的人用不到。點心是大家都能吃、吃完不佔空間的選擇，不用猜對方喜好，也不用擔心尺寸、顏色。挑單片包裝、外盒好看的手工點心，拆開那一刻就有過節的感覺。"),
              ("h2", "先看預算：交換禮物常見的三種金額"),
              ("h3", "200 元交換禮物：小型聚會、同學朋友"),
              ("p", "牛軋餅 16 片 NT$192，剛好在 200 元內。鹹香蔥餅皮夾 Q 軟牛軋糖，甜鹹剛好，每片單獨密封，抽到的人可以帶回家慢慢吃，也可以分給家人。"),
@@ -153,9 +190,9 @@ ARTICLES = [
              ("h2", "挑選時注意這三件事"),
              ("ol", ["看保存期限：交換禮物通常會放幾天才拆，牛軋餅保存期限 15 天，其他品項以包裝標示為準", "選單片或單顆包裝：抽到的人分給別人比較方便，也比較衛生", "外盒要好看：豆塔提盒、禮盒和牛軋餅 40 片禮盒，收到就能直接當禮物"]),
              ("h2", "什麼時候下單比較好"),
-             ("p", "今年聖誕節 12/25 是星期五，很多公司會在 12/24、12/25 前後交換禮物。小小花在台中每天手工現烤、每日限量，蝦皮下單後 3 天內出貨。十二月是送禮旺季，建議交換禮物活動前一週左右下單，再加上運送時間比較保險。需要在指定日期收到，請在訂單備註寫明；一次要訂很多份，先在蝦皮聊聊告訴我們品項、數量和日期，確認產能後會回覆可以出貨的時間。"),
+             ("p", "聖誕節多在 12/24、12/25 前後交換禮物；公司尾牙多半排在 1 月，2027 年除夕是 2/5，尾牙大多落在 1 月中下旬。小小花在台中每天手工現烤、每日限量，蝦皮下單後 3 天內出貨。十二月是送禮旺季，建議交換禮物或尾牙前一週左右下單，再加上運送時間比較保險。需要在指定日期收到，請在訂單備註寫明；一次要訂很多份，先在蝦皮聊聊告訴我們品項、數量和日期，確認產能後會回覆可以出貨的時間。"),
              ("h2", "收到後怎麼放"),
-             ("p", "放在陰涼乾燥處，避開陽光直射和暖氣出風口，不要放在高溫的車內。聖誕交換禮物就到蝦皮賣場「小小花手工烘焙」挑一份吧，收到如果不滿意，在保存期限內寄回就直接退款。")]),
+             ("p", "放在陰涼乾燥處，避開陽光直射和暖氣出風口，不要放在高溫的車內。交換禮物就到蝦皮賣場「小小花手工烘焙」挑一份吧，收到如果不滿意，在保存期限內寄回就直接退款。")]),
   dict(slug="year-end-corporate-gift-box", date="2026-11-15", updated="2026-12-01", title="企業年終送客戶禮盒怎麼挑？預算、份量與下單時程一次看",
        desc="年底要送客戶、合作廠商禮盒，最怕挑錯份量或來不及到貨。依預算整理三種選法，加上大量訂購要提早多久、怎麼跟店家確認。",
        img="tart-12.jpg",
@@ -264,9 +301,9 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "11"
+CSS_V = "12"
 
-SITE_UPDATED = "2026-12-21"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
+SITE_UPDATED = "2026-12-27"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
 def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", published=None, modified=None):
     url = f"{SITE}/{'' if path=='index.html' else path}"
@@ -439,15 +476,16 @@ IMG_ALT = {
 def alt_of(img, fallback): return IMG_ALT.get(img, fallback)
 
 SHORT = {"macadamia-tart": "夏威夷豆塔", "nougat-cracker": "牛軋餅", "almond-boat": "杏仁船餅", "salted-nougat": "鹽牛軋餅"}
-def body_text(a): return "".join(v if isinstance(v, str) else "".join(v) for _, v in a["body"])
+def body_text(a): return "".join(v if isinstance(v, str) else "".join(x if isinstance(x, str) else "".join(x) for x in v) for _, v in a["body"])
 import re
 def name_re(slug): return re.compile(("(?<!鹽)" if slug == "nougat-cracker" else "") + re.escape(SHORT[slug]))
 # 每篇文章底下「延伸閱讀」要推薦哪幾篇：依主題手動配對，讓每篇都有其他文章連進來。
 # 新文章沒列在這裡時，會自動補上最新的幾篇。
 RELATED = {
-    "christmas-gift-exchange-ideas": ["year-end-corporate-gift-box", "lunar-new-year-gift-guide", "office-group-order-guide"],
+    "macadamia-tart-flavor-guide": ["lunar-new-year-gift-guide", "how-to-choose-taichung-gift", "how-to-store-handmade-cookies"],
+    "christmas-gift-exchange-ideas": ["macadamia-tart-flavor-guide", "lunar-new-year-gift-guide", "year-end-corporate-gift-box"],
     "year-end-corporate-gift-box": ["lunar-new-year-gift-guide", "christmas-gift-exchange-ideas", "how-to-choose-taichung-gift"],
-    "lunar-new-year-gift-guide": ["year-end-corporate-gift-box", "how-to-store-handmade-cookies", "office-group-order-guide"],
+    "lunar-new-year-gift-guide": ["macadamia-tart-flavor-guide", "year-end-corporate-gift-box", "how-to-store-handmade-cookies"],
     "how-to-store-handmade-cookies": ["how-to-choose-taichung-gift", "lunar-new-year-gift-guide", "christmas-gift-exchange-ideas"],
     "how-to-choose-taichung-gift": ["how-to-store-handmade-cookies", "year-end-corporate-gift-box", "wedding-favor-snack-budget"],
     "office-group-order-guide": ["christmas-gift-exchange-ideas", "wedding-favor-snack-budget", "how-to-store-handmade-cookies"],
@@ -718,6 +756,10 @@ def render_body(body, link_pre="../"):
     for kind, val in body:
         if kind in ("h2", "h3"): out.append(f"<{kind}>{val}</{kind}>")
         elif kind == "p": out.append(f"<p>{link(val)}</p>")
+        elif kind == "table":
+            hd, *rows = val
+            out.append('<div class="cmp-scroll"><table class="post-table"><thead><tr>' + "".join(f'<th scope="col">{c}</th>' for c in hd) + '</tr></thead><tbody>'
+                       + "".join('<tr><th scope="row">' + r[0] + '</th>' + "".join(f"<td>{c}</td>" for c in r[1:]) + '</tr>' for r in rows) + '</tbody></table></div>')
         else: out.append(f"<{kind}>" + "".join(f"<li>{link(x)}</li>" for x in val) + f"</{kind}>")
     return "\n".join(out)
 
