@@ -67,6 +67,7 @@ PRODUCTS = [
        options=[("16 片", 192, sp(2547801)), ("24 片", 288, sp(2547801)), ("40 片禮盒附提袋", 480, sp(2547801))],
        keep="保存期限 15 天。收到後請放在陰涼乾燥處，開封後盡快食用。",
        good_for="辦公室分享、團購、拜訪親友",
+       soldout=True,  # 蝦皮 2547801 未上架（2026-12-27），重新上架時刪掉這行
        h1="台中牛軋餅",
        qa=[("牛軋餅 16、24、40 片怎麼選？",
             ["三種規格每片都是 NT$12，差在份量和包裝。16 片 NT$192，適合自己吃、小家庭，或 200 元內的交換禮物；24 片 NT$288，適合帶到辦公室和同事分著吃；40 片 NT$480 附禮盒和提袋，拜訪親友、送禮不用再另外包裝。"]),
@@ -96,6 +97,7 @@ PRODUCTS = [
        options=[("單片", 12, sp(1005122348))],
        keep="收到後請放在陰涼乾燥處，開封後盡快食用。實際保存期限以包裝標示為準。",
        good_for="婚禮小物、團購分送",
+       soldout=True,  # 蝦皮 1005122348 未上架（2026-12-27），重新上架時刪掉這行
        seo_title="台中鹽牛軋餅｜單片包裝・婚禮小物與團購",
        seo_desc="鹽牛軋餅：酥香餅乾夾牛軋糖，帶一點鹽香不會太甜，單片獨立包裝 NT$12。適合婚禮小物、團購分送。台中手工現烤，蝦皮下單 3 天內出貨。",
        video=dict(src="media/salted-nougat-promo.mp4", poster="salt-nougat-promo-poster.jpg", w=1080, h=1920, h2="鹽牛軋餅介紹影片",
@@ -301,7 +303,7 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "12"
+CSS_V = "13"
 
 SITE_UPDATED = "2026-12-27"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
@@ -409,7 +411,7 @@ def product_ld(p):
     prices = [o[1] for o in p["options"]]
     offer = ({"@type": "Offer", "price": str(prices[0])} if len(prices) == 1 else
              {"@type": "AggregateOffer", "lowPrice": str(min(prices)), "highPrice": str(max(prices)), "offerCount": len(prices)})
-    offer.update({"priceCurrency": "TWD", "availability": "https://schema.org/InStock", "url": p["options"][0][2],
+    offer.update({"priceCurrency": "TWD", "availability": "https://schema.org/OutOfStock" if p.get("soldout") else "https://schema.org/InStock", "url": p["options"][0][2],
                   "shippingDetails": SHIPPING, "hasMerchantReturnPolicy": RETURNS})
     return {"@type": "Product", "@id": f"{SITE}/products/{p['slug']}.html#product", "name": p["name"], "description": p["intro"],
             "image": [f"{SITE}/images/{p['img']}"] + [f"{SITE}/images/{g}" for g in p["gallery"]],
@@ -509,12 +511,14 @@ def card(href, img, title, desc, alt=None):
 
 # 文章頁導流：開頭一行直接連到蝦皮商品頁，文末商品卡下方加「到蝦皮買」（2026-12-19）
 def buy_bar(rel):
+    rel = [p for p in rel if not p.get("soldout")]
     if not rel: return ""
     links = "・".join(f'<a href="{p.get("buy", p["options"][0][2])}" rel="noopener">{p["name"]}</a>' for p in rel)
     return f'    <p class="post-buy">文中提到的點心，蝦皮直接買：{links}</p>'
 def buy_card(p):
     return (f'<div class="jt-wrap">' + card(f"../products/{p['slug']}.html", f"../images/{p['img']}", p['name'], f"{p['tagline']}・{price_txt(p)}", alt_of(p['img'], p['name']))
-            + f'<a class="btn jt-buy" href="{p.get("buy", p["options"][0][2])}" rel="noopener">到蝦皮買{p["name"]}</a></div>')
+            + (f'<a class="btn jt-buy" href="../products/macadamia-tart.html">{p["name"]}暫時售完，看夏威夷豆塔</a></div>' if p.get("soldout") else
+               f'<a class="btn jt-buy" href="{p.get("buy", p["options"][0][2])}" rel="noopener">到蝦皮買{p["name"]}</a></div>'))
 
 # ---------------- 首頁 ----------------
 pre = ""
@@ -631,7 +635,7 @@ mp += f"""
       <p class="prod-tag">{p['tagline']}</p>
       <p>{p['intro']}</p>
       <p class="prod-meta">適合：{p['good_for']}・{price_txt(p)}</p>
-      <div class="prod-cta"><a class="btn btn-sm" href="{p['options'][0][2]}" rel="noopener">蝦皮購買</a><a class="text-link" href="products/{p['slug']}.html">完整介紹</a></div>
+      <div class="prod-cta">{'<span class="m-soldout">暫時售完</span>' if p.get('soldout') else f'<a class="btn btn-sm" href="{p["options"][0][2]}" rel="noopener">蝦皮購買</a>'}<a class="text-link" href="products/{p['slug']}.html">完整介紹</a></div>
     </div>
   </article>
 """ for p in PRODUCTS) + "</section>\n"
@@ -649,7 +653,10 @@ for p in PRODUCTS:
              path, graph(product_ld(p), crumbs_ld([("首頁", ""), ("今日出爐", "menu.html"), (p['name'], path)]), *v_ld), og_img=p['img'])
     h += header(path)
     gal = "".join(f'<img src="../images/{g}" alt="{alt_of(g, p["name"])}" loading="lazy" width="600" height="600">' for g in p["gallery"])
-    opts = "".join(f'<li><span class="m-opt">{n}</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">NT${pr}</span><a class="btn btn-sm" href="{u}" rel="noopener">購買</a></li>' for n, pr, u in p["options"])
+    opts = "".join(f'<li><span class="m-opt">{n}</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">NT${pr}</span>'
+                   + ('<span class="m-soldout">暫時售完</span>' if p.get("soldout") else f'<a class="btn btn-sm" href="{u}" rel="noopener">購買</a>') + '</li>' for n, pr, u in p["options"])
+    if p.get("soldout"):
+        opts += '<li class="m-note">這款目前暫時售完。<a href="macadamia-tart.html">先看夏威夷豆塔</a>，單顆和 10、12 入禮盒都有。</li>'
     others = "".join(f'<a class="jt" href="{o["slug"]}.html"><img src="../images/{o["img"]}" alt="{alt_of(o["img"], o["name"])}" loading="lazy" width="600" height="600"><span class="jt-title">{o["name"]}</span><span class="jt-desc">{o["tagline"]}</span></a>' for o in PRODUCTS if o is not p)
     h += f"""
 <nav class="crumbs wrap" aria-label="目前位置"><a href="../index.html">首頁</a> / <a href="../menu.html">今日出爐</a> / <span>{p['name']}</span></nav>
@@ -702,7 +709,7 @@ g += """
     <img src="images/{im}" alt="{alt_of(im, pick)}" loading="lazy" width="600" height="600">
     <div>
       <h2>{who}</h2>
-      <p class="gift-pick"><a href="products/{slug}.html">{pick}</a><span>{price}</span></p>
+      <p class="gift-pick"><a href="products/{slug}.html">{pick}</a><span>{price}{"（暫時售完）" if any(x["slug"] == slug and x.get("soldout") for x in PRODUCTS) else ""}</span></p>
       <p>{why}</p>
     </div>
   </article>

@@ -270,3 +270,5 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 .post-table{border-collapse:collapse;width:100%;min-width:420px;font-size:15px;margin:8px 0 16px}
 .post-table th,.post-table td{border-bottom:1px solid rgba(0,0,0,.12);padding:10px 12px;text-align:left;vertical-align:top}
 .post-table thead th{font-weight:700;background:rgba(0,0,0,.04)}
+.m-soldout{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.06);color:#666;white-space:nowrap}
+.m-note{display:block;font-size:14px;padding-top:8px}
