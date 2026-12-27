@@ -303,7 +303,7 @@ ARTICLES = [
 ]
 
 # ------------------------------------------------------------------
-CSS_V = "13"
+CSS_V = "14"
 
 SITE_UPDATED = "2026-12-27"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
@@ -367,6 +367,7 @@ def footer(path):
     soc = "".join(f'<li><a href="{u}" rel="noopener">{t}</a></li>' for t, u in SOCIAL)
     pages = "".join(f'<li><a href="{pre}{h}">{t}</a></li>' for h, t in NAV)
     return f"""</main>
+<div class="buy-dock"><span class="buy-dock-t">夏威夷豆塔禮盒<b>10 入提盒 NT$390</b></span><a class="btn btn-sm" href="{sp(134098)}" rel="noopener">到蝦皮買</a></div>
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div class="foot-brand">
@@ -530,11 +531,11 @@ home += f"""
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1><span class="hero-place">台中手工烘焙坊・夏威夷豆塔與牛軋餅</span>今天的豆塔，<br>剛出爐。</h1>
-      <p class="hero-lead">整顆夏威夷豆排上酥脆塔皮，蔥香餅皮夾著 Q 軟牛軋。小小花每天手工現烤，烤多少、賣多少。</p>
+      <h1><span class="hero-place">台中手工烘焙坊・夏威夷豆塔禮盒</span>今天的豆塔，<br>剛出爐。</h1>
+      <p class="hero-lead">塔皮下層鋪杏仁條和蔓越莓乾，上面排滿整顆夏威夷豆，再淋焦糖烤香。小小花每天手工現烤，烤多少、賣多少。</p>
       <div class="hero-cta">
-        <a class="btn" href="{SHOP}" rel="noopener">到蝦皮選購</a>
-        <a class="btn btn-line" href="menu.html">看今日出爐</a>
+        <a class="btn" href="{sp(134098)}" rel="noopener">買夏威夷豆塔禮盒</a>
+        <a class="btn btn-line" href="{SHOP}" rel="noopener">逛蝦皮賣場</a>
       </div>
     </div>
     <figure class="hero-photo">

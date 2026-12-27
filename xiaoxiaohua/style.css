@@ -272,3 +272,11 @@ details p{margin:12px 0 0;color:var(--ink-2)}
 .post-table thead th{font-weight:700;background:rgba(0,0,0,.04)}
 .m-soldout{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.06);color:#666;white-space:nowrap}
 .m-note{display:block;font-size:14px;padding-top:8px}
+/* 手機版下方固定購買列（2026-12-28） */
+.buy-dock{display:none}
+@media (max-width:720px){
+  .buy-dock{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid rgba(0,0,0,.12);box-shadow:0 -4px 12px rgba(0,0,0,.06)}
+  .buy-dock-t{font-size:15px;line-height:1.3}
+  .buy-dock-t b{display:block;font-size:14px;font-weight:600;opacity:.75}
+  body{padding-bottom:72px}
+}
