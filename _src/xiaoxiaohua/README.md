@@ -1,5 +1,17 @@
 # 小小花網站產生程式
 
+> **2027-01-01 起官網是新版設計。** 只能用這一版的 `build.py` 產生網站，不要用更早的 build.py 或舊的 HTML 蓋掉。
+> 動手前先 `git pull`，確認 `_src/xiaoxiaohua/design/` 在。
+
+- `build.py`：每頁的標題、描述、分享標記、結構化資料、商品資料、常見問題和文章（`ARTICLES`）。**寫新文章、改舊文章的做法完全一樣**，照下面的說明改 build.py 再執行就好。
+- `design/`：新版外觀。`pages.py` 是首頁、商品頁、送禮、企業訂購、評論、訂購、品牌故事的內容；`lib.py` 是選單和頁尾；`intl.css`、`extra.css`、`site.js` 是樣式和互動；`live.py` 把兩邊合起來輸出，並檢查站內連結和圖片。
+- 照片：新版頁面用 `xiaoxiaohua/img/*.webp`；`images/*.jpg` 留給分享縮圖、結構化資料和文章封面，不要刪。文章封面照用 `images/` 的檔名，`live.py` 的 `PIC` 會換成新版照片。
+- 首頁、商品頁的文字和價格寫在 `design/pages.py`，商品價格有變時 `build.py` 的 `PRODUCTS` 和 `design/pages.py`、`design/site.js` 要一起改。
+- 品牌故事放在 `about.html`（沿用原網址）。故事文字是 Georg 定稿，一個字都不要改；最後一句是「小小花，替你把幸福帶回家。」
+- 頁尾不放年份；品牌故事只出現 2008（辭職學烘焙）和 2015（蝦皮開店）兩個年份。
+- 舊版網站的完整內容在 git 紀錄 be0c310，要換回去就還原那一版。
+- 下面 2026 年的紀錄裡提到的 `footer()`、`.buy-dock`、`compare_table()` 等版型，是舊版外觀，現在不再輸出。
+
 `python3 _src/xiaoxiaohua/build.py` 會重新產生 `xiaoxiaohua/` 裡的所有頁面、sitemap.xml、llms.txt。
 新文章：在 build.py 的 `ARTICLES` 最前面加一筆（slug、date、title、desc、img、body），img 用 `xiaoxiaohua/images/` 裡已有的圖。
 這個資料夾以底線開頭，GitHub Pages 不會發佈它。

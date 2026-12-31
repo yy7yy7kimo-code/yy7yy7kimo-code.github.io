@@ -12,10 +12,13 @@
 - [鹽牛軋餅](https://yy7yy7kimo-code.github.io/xiaoxiaohua/products/salted-nougat.html)：帶一點鹽香的牛軋夾心。規格：單片 NT$12。適合：婚禮小物、團購分送。
 
 ## 頁面
-- [今日出爐（菜單與價格）](https://yy7yy7kimo-code.github.io/xiaoxiaohua/menu.html)
-- [送禮指南](https://yy7yy7kimo-code.github.io/xiaoxiaohua/gifts.html)
+- [全部點心與價格](https://yy7yy7kimo-code.github.io/xiaoxiaohua/menu.html)
+- [送禮挑選](https://yy7yy7kimo-code.github.io/xiaoxiaohua/gifts.html)
+- [企業與大量訂購](https://yy7yy7kimo-code.github.io/xiaoxiaohua/bulk.html)
+- [訂購與保存](https://yy7yy7kimo-code.github.io/xiaoxiaohua/order.html)
+- [客人怎麼說](https://yy7yy7kimo-code.github.io/xiaoxiaohua/reviews.html)
 - [常見問題](https://yy7yy7kimo-code.github.io/xiaoxiaohua/faq.html)
-- [關於小小花](https://yy7yy7kimo-code.github.io/xiaoxiaohua/about.html)
+- [品牌故事](https://yy7yy7kimo-code.github.io/xiaoxiaohua/about.html)
 
 ## 烘焙日誌
 - [過年禮盒怎麼挑？送長輩、送客戶的堅果塔禮盒 5 個重點](https://yy7yy7kimo-code.github.io/xiaoxiaohua/journal/lunar-new-year-gift-box-guide.html)：過年禮盒怎麼挑？先看送誰、份量、外盒、保存期限和到貨時間。堅果塔禮盒好分又體面：夏威夷豆塔 10 入 NT$390、12 入 NT$499、24 入 NT$999，一張表看送長輩、客戶、辦公室怎麼選。

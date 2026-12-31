@@ -1,4 +1,4 @@
-"""產生小小花品牌網站的所有頁面。改內容只要改這支檔案，再執行 python3 build.py。"""
+"""產生小小花品牌網站的所有頁面：這裡放標題、描述、結構化資料、商品和文章，外觀在 design/。改完執行 python3 build.py。"""
 import json
 from pathlib import Path
 
@@ -343,7 +343,7 @@ ARTICLES = [
 # ------------------------------------------------------------------
 CSS_V = "14"
 
-SITE_UPDATED = "2026-12-28"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
+SITE_UPDATED = "2027-01-01"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
 def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", published=None, modified=None):
     url = f"{SITE}/{'' if path=='index.html' else path}"
@@ -894,13 +894,17 @@ LASTMOD = {"index.html": _base, "journal.html": _base,
            "gifts.html": "2026-12-31", "faq.html": "2026-12-31", "products/salted-nougat.html": "2026-12-10",
            "products/nougat-cracker.html": "2026-12-15", "products/almond-boat.html": "2026-12-08"}
 LASTMOD.update({f"journal/{a['slug']}.html": a.get("updated", a["date"]) for a in ARTICLES})
-for path, html in pages.items():
-    out = ROOT / path; out.parent.mkdir(parents=True, exist_ok=True); out.write_text(html, encoding="utf-8")
-import re
+# 2027-01-01 起，頁面外觀由 design/ 產生：這裡的 pages 只提供每頁的標題、描述、分享標記和結構化資料。
+import re, sys
+sys.path.insert(0, str(_here / "design"))
+sys.dont_write_bytecode = True
+import live
+OUT = ROOT
+pages = live.render(globals())
 def _imgs(html):
     seen = []
-    for m in re.findall(r'<img src="(?:\.\./)*images/([^"]+)"', html):
-        if m != "logo.jpg" and m not in seen: seen.append(m)
+    for m in re.findall(r'<img [^>]*?src="(?:\.\./)*((?:img|images)/[^"]+)"', html):
+        if not re.search(r"logo|-s\.webp|/m\d\.webp", m) and m not in seen: seen.append(m)
     return seen
 from html import escape as _esc
 def _vids(path):
@@ -913,7 +917,7 @@ def _vids(path):
     return ""
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' +
     "".join(f"  <url><loc>{SITE}/{'' if p=='index.html' else p}</loc><lastmod>{max(LASTMOD.get(p, SITE_UPDATED), SITE_UPDATED) if not p.startswith('journal/') else LASTMOD[p]}</lastmod>"
-            + "".join(f"<image:image><image:loc>{SITE}/images/{i}</image:loc></image:image>" for i in _imgs(html)[:10]) + _vids(p) + "</url>\n"
+            + "".join(f"<image:image><image:loc>{SITE}/{i}</image:loc></image:image>" for i in _imgs(html)[:10]) + _vids(p) + "</url>\n"
             for p, html in pages.items()) + "</urlset>\n", encoding="utf-8")
 # sitemap.txt：純文字版網址清單（每行一個網址）。Search Console 對 sitemap.xml 一直顯示「無法擷取」，
 # 多交一份最簡單的格式當備案。
@@ -929,8 +933,9 @@ llms = ["# 小小花手工烘焙坊", "",
 for pr in PRODUCTS:
     llms.append(f"- [{pr['name']}]({SITE}/products/{pr['slug']}.html)：{pr['tagline']}。規格：" + "、".join(f"{o[0]} {_price(o)}" for o in pr["options"]) + f"。適合：{pr['good_for']}。")
 llms += ["", "## 頁面",
-         f"- [今日出爐（菜單與價格）]({SITE}/menu.html)", f"- [送禮指南]({SITE}/gifts.html)",
-         f"- [常見問題]({SITE}/faq.html)", f"- [關於小小花]({SITE}/about.html)", "", "## 烘焙日誌"]
+         f"- [全部點心與價格]({SITE}/menu.html)", f"- [送禮挑選]({SITE}/gifts.html)", f"- [企業與大量訂購]({SITE}/bulk.html)",
+         f"- [訂購與保存]({SITE}/order.html)", f"- [客人怎麼說]({SITE}/reviews.html)",
+         f"- [常見問題]({SITE}/faq.html)", f"- [品牌故事]({SITE}/about.html)", "", "## 烘焙日誌"]
 llms += [f"- [{a['title']}]({SITE}/journal/{a['slug']}.html)：{a['desc']}" for a in ARTICLES]
 llms += ["", "## 常見問題"] + [f"- {q} {a}" for q, a in FAQ]
 (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
