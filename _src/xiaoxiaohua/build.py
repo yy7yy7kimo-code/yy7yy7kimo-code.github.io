@@ -345,7 +345,9 @@ CSS_V = "14"
 
 SITE_UPDATED = "2027-01-01"  # 改動全站版型或商品資料時更新這個日期（sitemap 用）
 
-def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", published=None, modified=None):
+OG_SIZE = '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+
+def head(title, desc, path, extra_ld=None, og_img="og-tart.jpg", og_type="website", published=None, modified=None):
     url = f"{SITE}/{'' if path=='index.html' else path}"
     ld = ""
     if extra_ld:
@@ -368,7 +370,7 @@ def head(title, desc, path, extra_ld=None, og_img="og.jpg", og_type="website", p
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/images/{og_img}">
-<meta property="og:image:alt" content="{title}">{f"""
+<meta property="og:image:alt" content="{title}">{OG_SIZE if og_img=="og-tart.jpg" else ""}{f"""
 <meta property="article:published_time" content="{published}">
 <meta property="article:modified_time" content="{modified or published}">""" if published else ""}
 <meta name="twitter:card" content="summary_large_image">
@@ -690,7 +692,7 @@ for p in PRODUCTS:
              "duration": v["dur"], "thumbnailUrl": f"{SITE}/images/{v['poster']}", "contentUrl": f"{SITE}/{v['src']}",
              "embedUrl": f"{SITE}/{path}"}] if v else []
     h = head(f"{p['seo_title']}｜小小花手工烘焙坊", p["seo_desc"],
-             path, graph(product_ld(p), crumbs_ld([("首頁", ""), ("今日出爐", "menu.html"), (p['name'], path)]), *v_ld), og_img=p['img'])
+             path, graph(product_ld(p), crumbs_ld([("首頁", ""), ("今日出爐", "menu.html"), (p['name'], path)]), *v_ld), og_img='og-tart.jpg' if p['slug']=='macadamia-tart' else p['img'])
     h += header(path)
     gal = "".join(f'<img src="../images/{g}" alt="{alt_of(g, p["name"])}" loading="lazy" width="600" height="600">' for g in p["gallery"])
     opts = "".join(f'<li><span class="m-opt">{n}</span><span class="m-dots" aria-hidden="true"></span><span class="m-price">NT${pr}</span>'
