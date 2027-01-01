@@ -110,3 +110,11 @@ Google 的店名和圖示只看 `https://yy7yy7kimo-code.github.io/`，不看 `/
 - 全站拿掉「每天手工現烤、每日限量」（他沒確認是真的）：頁面、常見問題、結構化資料、llms.txt、ChatGPT 商品檔都不再出現。`_plain()` 已刪掉，FAQ 原文就是乾淨的。
 - 品牌故事全文和最後一句「小小花，替你把幸福帶回家」、頁尾那句不動。近親句「每天產量有限」「每天能烤的數量固定」等 Georg 說清楚再改。
 - 還原點 git b42d35b。
+
+## 2027-01-01（官網統計 Google Analytics）
+- Georg 1/1 說「裝 GA」。評估編號在 `design/ga.json`（清空再 build 就整個停掉）；程式是 `design/ga.js`，build 時接在 `site.js` 後面，另外輸出 `xiaoxiaohua/ga.js` 給網域最前面那一頁（手寫的 `index.html`）用。三個 App 的頁面沒有裝。
+- 等頁面載完才載入 Google 的程式；只在真正的網址上跑，預覽不會算進去。廣告相關全部關掉，cookie 只限這個網址、13 個月。歐洲時區不統計（那邊要先取得同意）。
+- 自訂事件 `shopee_click`：點任何 shopee.tw 連結就記一次，`shopee_item` 是哪一款。蝦皮商品編號有變，`ga.js` 裡的 `N` 要一起改。
+- 不可以把姓名、電話、信箱、輸入框的字送進統計，也不要放在網址參數裡。
+- 隱私說明在 `privacy.html`（pages.py 最後面），頁尾有連結。統計做法、保留期限（現在 2 個月）有改，那一頁要一起改。
+- 還原點 git 6ec2bcc。

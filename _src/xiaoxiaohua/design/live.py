@@ -48,11 +48,15 @@ def render(g):
     # 新增的三頁，用同一個 head() 產生搜尋和分享標記
     NEW={'bulk.html':('企業與大量訂購｜年節禮盒、公司贈禮、團購｜小小花手工烘焙坊','公司贈禮、團購、婚禮小物大量訂購：夏威夷豆塔禮盒 10 入 NT$390、12 入 NT$499、24 入 NT$999。選盒型、填份數，總價和詢問內容一次整理好。','企業與大量訂購'),
          'reviews.html':('客人怎麼說｜夏威夷豆塔、杏仁船餅評論｜小小花手工烘焙坊','小小花手工烘焙坊 Facebook 粉絲專頁的公開評論節錄，100% 推薦：夏威夷豆塔、杏仁船餅吃過的客人怎麼說。','客人怎麼說'),
-         'order.html':('訂購與保存｜出貨、運費、取貨、退貨｜小小花手工烘焙坊','小小花怎麼訂：蝦皮下單後 3 天內出貨，7-ELEVEN、萊爾富取貨運費，手工點心怎麼保存，不滿意怎麼退貨。','訂購與保存')}
+         'order.html':('訂購與保存｜出貨、運費、取貨、退貨｜小小花手工烘焙坊','小小花怎麼訂：蝦皮下單後 3 天內出貨，7-ELEVEN、萊爾富取貨運費，手工點心怎麼保存，不滿意怎麼退貨。','訂購與保存'),
+         'privacy.html':('隱私說明｜小小花手工烘焙坊','小小花官網用 Google Analytics 看訪客從哪裡來、看了哪些頁。不收姓名、電話，不拿來投廣告，也可以一鍵關掉。','隱私說明')}
     for p,(t,d,n) in NEW.items():
         base[p]=g['head'](t,d,p,g['graph'](g['BRAND_LD'],g['crumbs_ld']([('首頁',''),(n,p)])))
     base['faq.html']=re.sub(r'<script type="application/ld\+json">.*?</script>',lambda m:'<script type="application/ld+json">'+json.dumps(g['graph'](g['faq_ld'](faq(P['faq.html'],g)),g['crumbs_ld']([('首頁',''),('常見問題','faq.html')])),ensure_ascii=False)+'</script>',base['faq.html'],count=1,flags=re.S)
     css=''.join((HERE/f).read_text(encoding='utf-8') for f in ('intl.css','extra.css'));js=(HERE/'site.js').read_text(encoding='utf-8')
+    # 官網統計：接在 site.js 後面；另外輸出一份 ga.js 給網域最前面那一頁用
+    ga=(HERE/'ga.js').read_text(encoding='utf-8').replace('@@GA_ID@@',json.loads((HERE/'ga.json').read_text(encoding='utf-8'))['id'])
+    js+='\n'+ga;(OUT/'ga.js').write_text(ga,encoding='utf-8')
     v=hashlib.md5((css+js).encode()).hexdigest()[:8]
     (OUT/'site.css').write_text(css,encoding='utf-8');(OUT/'site.js').write_text(js,encoding='utf-8')
     order=[p for p in base if p in P]+[p for p in P if p not in base]

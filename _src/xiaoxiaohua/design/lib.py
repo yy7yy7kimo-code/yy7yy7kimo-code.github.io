@@ -36,7 +36,7 @@ def foot(root,dock=True):
   <p class="motto"><span>小小花，</span><span>替你把幸福帶回家。</span></p>
   <nav aria-label="頁尾">{g([('products/macadamia-tart.html','夏威夷豆塔'),('products/almond-boat.html','杏仁船餅'),('menu.html','全部點心與價格'),('gifts.html','送禮挑選'),('bulk.html','企業與大量訂購')])}{g([('about.html','品牌故事'),('reviews.html','客人怎麼說'),('journal.html','烘焙日誌'),('order.html','訂購與保存'),('faq.html','常見問題')])}</nav>
   <p class="social">{w([(SHOP,'蝦皮賣場'),(FB,'Facebook'),('https://www.instagram.com/xiaoxian9681/','Instagram'),('https://www.threads.com/@xiaoxian9681','Threads'),('https://www.youtube.com/@littleflowerbakery','YouTube')])}</p>
-  <small>© 小小花手工烘焙坊，台中</small>
+  <small>© 小小花手工烘焙坊，台中<a class="pv" href="{root}privacy.html">隱私說明</a></small>
 </footer>
 '''+(f'<a class="dock" href="{root}index.html#box"><span>夏威夷豆塔禮盒</span><b>NT$390 起</b></a>\n' if dock else '')+f'<script src="{root}site.js?v=@@V@@"></script>\n</body>\n</html>\n'
 def ph(cap,h1,lead='',extra=''):
