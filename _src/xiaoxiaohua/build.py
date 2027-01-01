@@ -57,7 +57,7 @@ PRODUCTS = [
        seo_title="夏威夷豆塔禮盒｜台中手工伴手禮 10入・12入・24入",
        seo_desc="台中手工夏威夷豆塔：塔皮下層杏仁條、蔓越莓乾，上面排滿整顆夏威夷豆再淋焦糖，單顆約 30 克。10 入提盒 NT$390、12 入禮盒 NT$499、24 入豪華提盒 NT$999，送禮不用另外包裝，蝦皮下單 3 天內出貨。",
        video=dict(src="media/tart-cafe.mp4", poster="tart-video-poster.jpg", name="小小花夏威夷豆塔：一顆一顆手工排上夏威夷豆",
-                  desc="小小花手工烘焙坊的夏威夷豆塔，酥脆塔皮上一顆一顆排上整顆夏威夷豆，每天現烤、每日限量。", date="2026-11-13", dur="PT14S")),
+                  desc="小小花手工烘焙坊的夏威夷豆塔，酥脆塔皮上一顆一顆排上整顆夏威夷豆。", date="2026-11-13", dur="PT14S")),
   dict(slug="nougat-cracker", name="牛軋餅", tagline="蔥香餅皮夾 Q 軟牛軋",
        img="nougat.jpg", gallery=["nougat-close.jpg", "nougat-box.jpg"],
        intro="鹹香的蔥餅皮，夾進軟 Q 的牛軋糖，甜鹹剛好，一片接一片。每片單獨密封，再用紙盒排好。",
@@ -430,11 +430,11 @@ BRAND_LD = {
   "@type": ["Organization", "Brand"], "@id": f"{SITE}/#brand", "name": "小小花手工烘焙坊",
   "alternateName": ["小小花手工烘焙", "Little Flower Bakery", "小小花烘焙"],
   "url": f"{SITE}/", "logo": f"{SITE}/images/logo.jpg",
-  "description": "台中的手工烘焙品牌，每天手工現烤、每日限量，招牌是夏威夷豆塔與牛軋餅，在蝦皮賣場「小小花手工烘焙」販售。",
+  "description": "台中的手工烘焙品牌，網路販售。招牌是夏威夷豆塔禮盒，另有杏仁船餅，在蝦皮賣場「小小花手工烘焙」下單，下單後 3 天內出貨。",
   "address": {"@type": "PostalAddress", "addressLocality": "台中市", "addressCountry": "TW"},
   "areaServed": {"@type": "Country", "name": "台灣"},
   "sameAs": [u for _, u in SOCIAL],
-  "knowsAbout": ["夏威夷豆塔", "牛軋餅", "杏仁船餅", "台中伴手禮", "手工餅乾"]}
+  "knowsAbout": ["夏威夷豆塔", "堅果塔", "杏仁船餅", "過年禮盒", "台中伴手禮", "手工餅乾"]}
 
 # 運費：蝦皮後台物流設定顯示的超商取貨運費（2026-11-13）；宅配依重量另計，不列入。
 SHIPPING = [{"@type": "OfferShippingDetails", "shippingLabel": label,
@@ -449,7 +449,10 @@ RETURNS = {"@type": "MerchantReturnPolicy", "applicableCountry": "TW",
 def product_ld(p):
     prices = [o[1] for o in p["options"]]
     offer = ({"@type": "Offer", "price": str(prices[0])} if len(prices) == 1 else
-             {"@type": "AggregateOffer", "lowPrice": str(min(prices)), "highPrice": str(max(prices)), "offerCount": len(prices)})
+             {"@type": "AggregateOffer", "lowPrice": str(min(prices)), "highPrice": str(max(prices)), "offerCount": len(prices),
+              # 每種盒型各自的價格和賣場連結，讓搜尋和 AI 不會把價格配錯盒型
+              "offers": [{"@type": "Offer", "name": f"{p['name']} {n}", "price": str(pr), "priceCurrency": "TWD", "url": u,
+                          "availability": "https://schema.org/OutOfStock" if p.get("soldout") else "https://schema.org/InStock"} for n, pr, u in p["options"]]})
     offer.update({"priceCurrency": "TWD", "availability": "https://schema.org/OutOfStock" if p.get("soldout") else "https://schema.org/InStock", "url": p["options"][0][2],
                   "shippingDetails": SHIPPING, "hasMerchantReturnPolicy": RETURNS})
     return {"@type": "Product", "@id": f"{SITE}/products/{p['slug']}.html#product", "name": p["name"], "description": p["intro"],
@@ -457,9 +460,13 @@ def product_ld(p):
             "brand": {"@type": "Brand", "name": "小小花手工烘焙坊"}, "offers": offer,
             "url": f"{SITE}/products/{p['slug']}.html"}
 
+def _plain(a):
+    """「每天手工現烤、每日限量」Georg 還沒確認，不放進給搜尋和 AI 讀的資料；確認後刪掉這個函式就會恢復。"""
+    return (a.replace("每天手工現烤、每日限量，", "").replace("兩種都是小小花在台中每天手工現烤。", "兩種都是小小花在台中手工做的。"))
+
 def faq_ld(items):
     return {"@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": _plain(a)}} for q, a in items]}
 
 def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
@@ -927,7 +934,7 @@ def _vids(path):
 # llms.txt：給 ChatGPT、Perplexity 等 AI 搜尋讀的網站摘要（https://llmstxt.org 格式）
 def _price(o): return f"NT${o[1]:,}"
 llms = ["# 小小花手工烘焙坊", "",
-        "> 台中的手工烘焙坊，每天手工現烤、每日限量。主打夏威夷豆塔、牛軋餅、杏仁船餅、鹽牛軋餅，在蝦皮賣場「小小花手工烘焙」販售，下單後 3 天內出貨。適合送長輩、辦公室分享、團購與企業贈禮。", "",
+        f"> 台中的手工烘焙坊，網路販售。主打{'、'.join(x['name'] for x in PRODUCTS if not x.get('soldout'))}，在蝦皮賣場「小小花手工烘焙」下單，下單後 3 天內出貨。適合送長輩、辦公室分享、團購與企業贈禮。", "",
         f"- 蝦皮賣場：{SHOP}", "- 大量訂購、指定日期：請在蝦皮聊聊或 Facebook 粉絲頁私訊", "",
         "## 商品"]
 for pr in PRODUCTS:
@@ -937,6 +944,22 @@ llms += ["", "## 頁面",
          f"- [訂購與保存]({SITE}/order.html)", f"- [客人怎麼說]({SITE}/reviews.html)",
          f"- [常見問題]({SITE}/faq.html)", f"- [品牌故事]({SITE}/about.html)", "", "## 烘焙日誌"]
 llms += [f"- [{a['title']}]({SITE}/journal/{a['slug']}.html)：{a['desc']}" for a in ARTICLES]
-llms += ["", "## 常見問題"] + [f"- {q} {a}" for q, a in FAQ]
+llms += ["", "## 常見問題"] + [f"- {q} {_plain(a)}" for q, a in FAQ]
 (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
+
+# ---------------- ChatGPT 商品資料檔（OpenAI Business Hub 用，2027-01-01） ----------------
+# 規格：https://developers.openai.com/commerce/specs/file-upload/products 。售完的不列。網址要在官網網域，所以連商品頁，商品頁再到蝦皮。
+import csv, io
+FEED_IMG = {("macadamia-tart", 0): "tart-box.jpg", ("macadamia-tart", 1): "tart-12.jpg", ("macadamia-tart", 2): "box24.jpg",
+            ("macadamia-tart", 3): "tart-single.jpg", ("almond-boat", 0): "almond-photo.jpg", ("almond-boat", 1): "almond-photo.jpg"}
+_f = io.StringIO()
+_w = csv.writer(_f, lineterminator="\n")
+_w.writerow("item_id title description url brand seller_name image_url availability price target_countries group_id listing_has_variations variant_dict condition product_category".split())
+for pr in PRODUCTS:
+    if pr.get("soldout"): continue
+    for i, (n, price, _) in enumerate(pr["options"]):
+        _w.writerow([f"{pr['slug']}-{i+1}", f"小小花 {pr['name']} {n}", f"{pr['intro']}規格：{n}。常溫保存，{'含堅果、麩質、奶、蛋' if pr['slug'] == 'macadamia-tart' else '含堅果'}。在蝦皮賣場「小小花手工烘焙」下單，下單後 3 天內出貨。",
+                     f"{SITE}/products/{pr['slug']}.html", "小小花手工烘焙坊", "小小花手工烘焙坊", f"{SITE}/images/{FEED_IMG[(pr['slug'], i)]}",
+                     "in_stock", f"{price}.00 TWD", '["TW"]', pr["slug"], "true", json.dumps({"規格": n}, ensure_ascii=False), "new", "食品 > 烘焙點心 > 禮盒"])
+(ROOT / "chatgpt-products.csv").write_text(_f.getvalue(), encoding="utf-8")
 print("built", len(pages), "pages")

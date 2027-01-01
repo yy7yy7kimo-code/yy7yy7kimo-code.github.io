@@ -97,3 +97,10 @@ Google 的店名和圖示只看 `https://yy7yy7kimo-code.github.io/`，不看 `/
 - 常見問題、挑伴手禮 4 點、牛軋餅頁：不再推售完的牛軋餅（價格、包裝、保存 15 天、在哪裡買）。llms.txt 售完商品自動加「（暫時售完）」。
 - 訂購頁：「實際運費以蝦皮結帳畫面為準」。過年送禮時程表：開工點心改「連假前先收到」，拿掉「長輩也咬得動」。
 - 還沒改：交換禮物文（1/10）、首頁／全部點心／常見問題標題描述的牛軋餅（1/15）、「每天手工現烤、每日限量」（等 Georg 確認）。還原點 git 035dad7。
+
+## 2027-01-01（給 ChatGPT 和 AI 搜尋讀的資料）
+- 依據 OpenAI 官方：robots.txt 允許 OAI-SearchBot 才有資格出現在 ChatGPT 搜尋（根目錄現在是全部允許，不要擋）。llms.txt 沒有官方說會用，留著但不花時間。
+- 結構化資料：`product_ld()` 每種盒型各自列價格和蝦皮連結；品牌描述和 llms.txt 只寫在賣的商品。
+- 「每天手工現烤、每日限量」還沒經 Georg 確認，`_plain()` 會把這句從 FAQ 結構化資料和 llms.txt 拿掉；他確認後刪掉 `_plain()` 裡的兩個 replace 就會恢復。
+- `chatgpt-products.csv`：OpenAI Business Hub 用的商品資料檔，build 時自動產生，價格跟著 `PRODUCTS`。網址要在官網網域，所以連商品頁，不連蝦皮。
+- 做法、證據、固定題目和檢查日在 /mnt/project-files/xiaoxiaohua/chatgpt-openai-plan.md（專案資料夾，不在這個 repo）。
