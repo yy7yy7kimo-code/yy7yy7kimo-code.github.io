@@ -375,7 +375,7 @@ def head(title, desc, path, extra_ld=None, og_img="og-tart.jpg", og_type="websit
 <meta property="article:modified_time" content="{modified or published}">""" if published else ""}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2A3530">
-<link rel="icon" href="{pre}images/logo.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="{pre}images/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>addEventListener("load",function(){{var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap";document.head.appendChild(l)}})</script>
@@ -566,7 +566,7 @@ def buy_card(p):
 pre = ""
 home = head("小小花手工烘焙坊｜台中伴手禮・夏威夷豆塔・牛軋餅",
             "台中的手工烘焙坊，每天手工現烤、每日限量。夏威夷豆塔禮盒、牛軋餅、杏仁船餅，送長輩、辦公室分享、企業贈禮都適合。網路販售，蝦皮下單 3 天內出貨。",
-            "index.html", graph(BRAND_LD, {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "小小花手工烘焙坊", "inLanguage": "zh-Hant-TW", "publisher": {"@id": f"{SITE}/#brand"}}))
+            "index.html", graph(BRAND_LD, {"@type": "WebSite", "@id": "https://yy7yy7kimo-code.github.io/#website", "url": "https://yy7yy7kimo-code.github.io/", "name": "小小花手工烘焙坊", "inLanguage": "zh-Hant-TW", "publisher": {"@id": f"{SITE}/#brand"}}))
 home += header("index.html")
 home += f"""
 <section class="hero">

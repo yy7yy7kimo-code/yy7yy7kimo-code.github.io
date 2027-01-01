@@ -76,3 +76,11 @@ SEO 相關（2026-11-25）：
 - 標題、描述兩週內不要再動（到 1/15），要看改版前後的差別。改版前 7 天（12/24～12/30）：點擊 5、曝光 551、排名 7.8。
 - 分享預覽圖：預設 `images/og-tart.jpg`（1200×630，豆塔原圖裁切，圖上沒有字）。舊的 `og.jpg` 一直留著 11.11 購物節的字，已換成同一張。分享圖不要放檔期字樣，過期沒人會記得換。
 - 常見問題頁最下面有 4 篇文章連結，改版時漏掉，已補回。
+
+## 2027-01-01（網域最前面那一頁）
+
+Google 的店名和圖示只看 `https://yy7yy7kimo-code.github.io/`，不看 `/xiaoxiaohua/`。之前那一頁是空白 README，Google 就寫成「GitHub Pages documentation」。
+
+- repo 根目錄的 `index.html` 是手寫的，build.py 不會產生也不會覆蓋。店名一律「小小花手工烘焙坊」，結構化資料的 WebSite 網址是網域根目錄，不要改回 `/xiaoxiaohua/`。
+- 圖示 `xiaoxiaohua/images/icon.png`（商標上的那朵花，正方形）。網址要固定，不要常換。不要在根目錄放 favicon.ico，不然三個 App 的頁面也會變成小小花的圖示。
+- `japantravel/`、`engineering/`、`secretvideo/`、`app-ads.txt` 是 App Store 會用到的頁面，不要動。
