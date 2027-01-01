@@ -46,3 +46,6 @@ var lit=all('.lit span'),ph=$('.hero figure img'),mac=$('.mac:not(.pd) figure im
 function run(){q=0;var H=innerHeight,r=$('.lit').getBoundingClientRect(),p=(H*.86-r.top)/(H*.42+r.height*.5)*lit.length;lit.forEach(function(s,i){s.style.opacity=Math.max(.16,Math.min(1,p-i))});ph.style.translate='0 '+Math.min(scrollY,H)*.06+'px';var m=mac.parentNode.getBoundingClientRect();mac.style.translate='0 '+Math.max(-1,Math.min(1,(m.top+m.height/2-H/2)/H))*-22+'px'}
 if(!calm&&lit.length){run();addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run)}
 })();
+
+/* 除夕倒數（真實日期） */
+(function(){var e=document.querySelectorAll('[data-cny]');if(!e.length)return;var t=new Date(2027,1,5),n=new Date();n.setHours(0,0,0,0);var d=Math.max(0,Math.round((t-n)/864e5));for(var i=0;i<e.length;i++)e[i].textContent=d;if(d===0)for(var k=0;k<e.length;k++){var p=e[k].closest('.when');if(p)p.style.display='none'}})();

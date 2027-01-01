@@ -43,6 +43,18 @@ def ph(cap,h1,lead='',extra=''):
     return f'<header class="ph"><h1>{h1}</h1>'+(f'<p class="lead">{lead}</p>' if lead else '')+extra+'</header>\n'
 def crumbs(root,mid,cur): return f'<nav class="crumb" aria-label="目前位置"><a href="{root}index.html">首頁</a>'+''.join(f'<a href="{root}{u}">{t}</a>' for u,t in mid)+f'<span>{cur}</span></nav>\n'
 ROWS=dict(s1=1,s10=10,s12=12,s24=24)
+import json as _json, os as _os, datetime as _dt
+STOCK=_json.load(open(_os.path.join(_os.path.dirname(__file__),'stock.json'),encoding='utf-8'))
+# 除夕倒數用真日子；本週可接盒數看 stock.json，null 不顯示
+def cny_days():
+    return max(0,(_dt.date(2027,2,5)-_dt.date.today()).days)
+def week_line():
+    n=STOCK.get('week_left'); pv=_os.environ.get('XXH_PREVIEW')
+    if n is None and not pv: return ''
+    if n is None: return '<span class="nb">・本週還可接 <b>12</b> 盒<small>（示意，等實際產量）</small></span>'
+    if n<=0: return '<span class="nb">・本週已接滿，現在下單排下一批</span>'
+    return f'<span class="nb">・本週還可接 <b>{n}</b> 盒</span>'
+
 def stage(root,h='h2',title='夏威夷豆塔'):
     ALT=dict(s1='單顆獨立包裝的夏威夷豆塔',s10='夏威夷豆塔 10 入粉色提盒',s12='夏威夷豆塔 12 入粉綠色禮盒',s24='夏威夷豆塔 24 入豪華提盒')
     im=lambda k,x='':f'<img data-i="{k}"{x} src="{root}img/{k}.webp" alt="{ALT[k]}" width="1000" height="860">'
@@ -60,6 +72,7 @@ def stage(root,h='h2',title='夏威夷豆塔'):
       {art('s24','24 入豪華提盒','兩層抽屜，送特別要道謝的人。','每顆約 NT$42，單顆獨立包裝','選購 24 入',999)}
     </div>
     <p class="note"><span class="nb">下單後 3 天內出貨。</span><span class="nb">不滿意，保存期限內寄回就退款。</span></p>
+    <p class="when"><span class="nb">離除夕 2/5 還有 <b data-cny>{cny_days()}</b> 天</span>{week_line()}</p>
   </div>
 </section>
 <div hidden>{''.join(f'<img id="m{i}" src="{root}img/m{i}.webp" alt="" loading="lazy">' for i in range(1,6))}</div>

@@ -1,0 +1,5 @@
+{
+  "_說明": "本週還能接幾盒豆塔。week_left 改成真的數字（Georg 每週產量扣掉已接訂單），null 就不顯示，不放假的數字。week_of 寫這週週一的日期。改完執行 build。",
+  "week_left": null,
+  "week_of": ""
+}

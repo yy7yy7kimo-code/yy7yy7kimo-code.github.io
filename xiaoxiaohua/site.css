@@ -148,6 +148,8 @@ dt{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .mac.rv figure,.js .word.rv blockquote span,.js .info .rv,.js .rv.view{opacity:1;scale:1;clip-path:none}}
 
 .inner .top:not(.open){background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+
+.when{margin-top:8px;font-size:13px;color:#8A5A68}.when b{font-family:var(--lat);font-weight:500;color:var(--berry);font-size:15px}.when small{font-size:12px;margin-left:2px}
 /* ===== inner pages ===== */
 h1{font-family:var(--serif);font-weight:600;margin:0}
 .js .inner .logo{opacity:1;pointer-events:auto}

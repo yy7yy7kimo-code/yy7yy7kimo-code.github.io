@@ -84,3 +84,9 @@ Google 的店名和圖示只看 `https://yy7yy7kimo-code.github.io/`，不看 `/
 - repo 根目錄的 `index.html` 是手寫的，build.py 不會產生也不會覆蓋。店名一律「小小花手工烘焙坊」，結構化資料的 WebSite 網址是網域根目錄，不要改回 `/xiaoxiaohua/`。
 - 圖示 `xiaoxiaohua/images/icon.png`（商標上的那朵花，正方形）。網址要固定，不要常換。不要在根目錄放 favicon.ico，不然三個 App 的頁面也會變成小小花的圖示。
 - `japantravel/`、`engineering/`、`secretvideo/`、`app-ads.txt` 是 App Store 會用到的頁面，不要動。
+
+## 2027-01-01（選購區：除夕倒數、本週可接盒數）
+- Georg 1/1 說「上線」。豆塔選購區（首頁和豆塔頁，lib.py 的 stage()）在「下單後 3 天內出貨」下面加一行「離除夕 2/5 還有 N 天」，build 時算一次、site.js 每天在瀏覽器重算，除夕當天以後自動隱藏。
+- 「本週還可接 N 盒」：數字在 design/stock.json 的 week_left，要 Georg 每週產量扣掉已接訂單。null 就不顯示。不可以放假的數字（公平交易法第 21 條）。
+- 運費、免運、湊滿幾元都不寫進官網（Georg 1/1 的方向，蝦皮結帳自己會顯示運費）。
+- 還原：這次改動前是 git 69d291b。
