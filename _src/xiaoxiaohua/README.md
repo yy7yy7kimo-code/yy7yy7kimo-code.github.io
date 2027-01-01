@@ -104,3 +104,9 @@ Google 的店名和圖示只看 `https://yy7yy7kimo-code.github.io/`，不看 `/
 - 「每天手工現烤、每日限量」還沒經 Georg 確認，`_plain()` 會把這句從 FAQ 結構化資料和 llms.txt 拿掉；他確認後刪掉 `_plain()` 裡的兩個 replace 就會恢復。
 - `chatgpt-products.csv`：OpenAI Business Hub 用的商品資料檔，build 時自動產生，價格跟著 `PRODUCTS`。網址要在官網網域，所以連商品頁，不連蝦皮。
 - 做法、證據、固定題目和檢查日在 /mnt/project-files/xiaoxiaohua/chatgpt-openai-plan.md（專案資料夾，不在這個 repo）。
+
+## 2027-01-01（主標語）
+- Georg 選定主標語「為你惦記的人用心做，就像你親手送到。」（說「全部換上」）。首頁第一屏 `.say .line` 換成主標語，分兩行；其他頁不重複放。
+- 全站拿掉「每天手工現烤、每日限量」（他沒確認是真的）：頁面、常見問題、結構化資料、llms.txt、ChatGPT 商品檔都不再出現。`_plain()` 已刪掉，FAQ 原文就是乾淨的。
+- 品牌故事全文和最後一句「小小花，替你把幸福帶回家」、頁尾那句不動。近親句「每天產量有限」「每天能烤的數量固定」等 Georg 說清楚再改。
+- 還原點 git b42d35b。

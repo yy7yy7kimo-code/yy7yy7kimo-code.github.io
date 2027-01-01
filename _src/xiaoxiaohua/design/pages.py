@@ -16,7 +16,7 @@ add('index.html','小小花手工烘焙坊｜台中伴手禮・夏威夷豆塔�
   <h1><span class="name" aria-hidden="true"><i>小</i><i>小</i><i>花</i></span><span class="sub">小小花手工烘焙坊，台中夏威夷豆塔禮盒</span></h1>
   <p class="caps" lang="en"><span>Little Flower</span><span>Taichung, Taiwan</span></p>
   <figure><img src="img/photo.webp" alt="木砧板上剛出爐的夏威夷豆塔，整顆夏威夷豆排滿塔皮" width="1378" height="1349" fetchpriority="high"></figure>
-  <div class="say"><p class="line">替你把幸福帶回家。</p><p class="what">台中手工烘焙的夏威夷豆塔禮盒</p><p class="proof">Facebook 評論 100% 推薦</p></div>
+  <div class="say"><p class="line"><span class="nb">為你惦記的人用心做，</span><br><span class="nb">就像你親手送到。</span></p><p class="what">台中手工烘焙的夏威夷豆塔禮盒</p><p class="proof">Facebook 評論 100% 推薦</p></div>
   <a class="go" href="#box">挑一盒</a>
 </section>
 <section class="made"><p class="lit"><span>塔皮下層，</span><span>鋪杏仁條</span><span>和蔓越莓乾。</span><span>上面一顆一顆，</span><span>排滿整顆夏威夷豆，</span><span>再淋上焦糖。</span></p></section>
@@ -81,7 +81,7 @@ add('about.html','品牌故事｜小小花手工烘焙坊','最愛甜點的人�
 {LP('s-h',['這一次，','換你把最後一塊，','推到他面前。'],'')}
 <section class="sl s-z"><p class="v"><span>小小花，</span><span>替你把幸福帶回家。</span></p><a class="go" href="products/macadamia-tart.html#s1">看看夏威夷豆塔</a></section>
 </article>
-<section class="two facts"><div><h2>小小花是誰</h2><p>台中的手工烘焙坊，招牌是夏威夷豆塔，每天手工現烤、每日限量。</p><p>2008 年辭掉會計工作，開始學烘焙，後來去上課、考取證照。2015 年在蝦皮開店，一直到現在。</p></div><div><h2>想多認識一點</h2><ul class="lk"><li><a href="products/macadamia-tart.html">豆塔裡面有什麼</a></li><li><a href="reviews.html">客人怎麼說</a></li><li><a href="order.html">訂購、保存和退貨</a></li></ul></div></section>
+<section class="two facts"><div><h2>小小花是誰</h2><p>台中的手工烘焙坊，招牌是夏威夷豆塔。</p><p>2008 年辭掉會計工作，開始學烘焙，後來去上課、考取證照。2015 年在蝦皮開店，一直到現在。</p></div><div><h2>想多認識一點</h2><ul class="lk"><li><a href="products/macadamia-tart.html">豆塔裡面有什麼</a></li><li><a href="reviews.html">客人怎麼說</a></li><li><a href="order.html">訂購、保存和退貨</a></li></ul></div></section>
 ''',dock=False)
 # ---------- menu
 def card(cat,href,img,w,h,name,line,price,alt,sold=False,big=False):
