@@ -149,7 +149,7 @@ dt{color:var(--soft)}
 
 .inner .top:not(.open){background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 
-.when{margin-top:8px;font-size:13px;color:#8A5A68}.when b{font-family:var(--lat);font-weight:500;color:var(--berry);font-size:15px}.when small{font-size:12px;margin-left:2px}
+.cny{margin-top:8px;font-size:13px;color:#8A5A68}.cny b{font-family:var(--lat);font-weight:500;color:var(--berry);font-size:15px}.cny small{font-size:12px;margin-left:2px}
 /* ===== inner pages ===== */
 h1{font-family:var(--serif);font-weight:600;margin:0}
 .js .inner .logo{opacity:1;pointer-events:auto}

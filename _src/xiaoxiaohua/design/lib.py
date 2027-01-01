@@ -72,7 +72,7 @@ def stage(root,h='h2',title='夏威夷豆塔'):
       {art('s24','24 入豪華提盒','兩層抽屜，送特別要道謝的人。','每顆約 NT$42，單顆獨立包裝','選購 24 入',999)}
     </div>
     <p class="note"><span class="nb">下單後 3 天內出貨。</span><span class="nb">不滿意，保存期限內寄回就退款。</span></p>
-    <p class="when"><span class="nb">離除夕 2/5 還有 <b data-cny>{cny_days()}</b> 天</span>{week_line()}</p>
+    <p class="cny"><span class="nb">離除夕 2/5 還有 <b data-cny>{cny_days()}</b> 天</span>{week_line()}</p>
   </div>
 </section>
 <div hidden>{''.join(f'<img id="m{i}" src="{root}img/m{i}.webp" alt="" loading="lazy">' for i in range(1,6))}</div>

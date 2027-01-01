@@ -48,4 +48,4 @@ if(!calm&&lit.length){run();addEventListener('scroll',function(){if(!q)q=request
 })();
 
 /* 除夕倒數（真實日期） */
-(function(){var e=document.querySelectorAll('[data-cny]');if(!e.length)return;var t=new Date(2027,1,5),n=new Date();n.setHours(0,0,0,0);var d=Math.max(0,Math.round((t-n)/864e5));for(var i=0;i<e.length;i++)e[i].textContent=d;if(d===0)for(var k=0;k<e.length;k++){var p=e[k].closest('.when');if(p)p.style.display='none'}})();
+(function(){var e=document.querySelectorAll('[data-cny]');if(!e.length)return;var t=new Date(2027,1,5),n=new Date();n.setHours(0,0,0,0);var d=Math.max(0,Math.round((t-n)/864e5));for(var i=0;i<e.length;i++)e[i].textContent=d;if(d===0)for(var k=0;k<e.length;k++){var p=e[k].closest('.cny');if(p)p.style.display='none'}})();
