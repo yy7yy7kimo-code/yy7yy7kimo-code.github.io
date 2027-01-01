@@ -194,4 +194,4 @@ add('privacy.html','隱私說明｜小小花手工烘焙坊','小小花官網用
 <section class="two"><div><h2>不想被統計</h2><p>按一下就好，不影響看網站，也不影響到蝦皮下單。</p><button class="go" type="button" data-nostats>不要統計這台裝置</button><p class="fine" data-nostats-state aria-live="polite"></p><p class="fine">這個選擇記在這個瀏覽器裡。換手機、換瀏覽器或清除瀏覽資料之後，要再按一次。也可以改用 Google 的<a href="https://tools.google.com/dlpage/gaoptout">停用外掛</a>，所有網站一次關掉。</p></div>
 <div><h2>資料放哪裡、放多久</h2><p>資料交給 Google 處理，可能存放在台灣以外的地方。可以在 Google 的<a href="https://policies.google.com/technologies/partner-sites">說明頁</a>看它怎麼使用這些資料。</p><p>單一裝置的瀏覽紀錄，2 個月後自動刪除，只留下加總的數字。</p><p>網站的字體也從 Google 載入，所以打開網頁時會連到 Google。</p><p>歐洲時區的裝置，我們不統計。</p></div></section>
 <section class="asks"><h2>想問或想刪除資料</h2><div class="qa"><p>想查詢、更正、停止使用或刪除跟你有關的資料，可以用 <a href="{FB}">Facebook 私訊</a>或<a href="{SHOP}">蝦皮聊聊</a>找我們。因為只有隨機編號，沒有名字，有時候我們認不出哪一筆是你的。</p><p class="fine">這一頁從 2027 年 1 月 1 日開始用，有改會更新在這裡。</p></div></section>
-''')
+''',cls='pvp')
