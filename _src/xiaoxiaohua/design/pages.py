@@ -28,7 +28,7 @@ add('index.html','小小花手工烘焙坊｜台中伴手禮・夏威夷豆塔�
   <a class="go" href="about.html">接著讀下去</a>
 </section>
 <section class="who">
-  <h2>這一盒，要送給誰？</h2><p class="lead">過年送禮，建議 1 月中旬前先訂。</p>
+  <h2>這一盒，要送給誰？</h2>
   <ul>
     <li><a href="gifts.html#elder"><b>長輩、親友</b><span>10 入粉色提盒，提著就能出門</span><i>NT$390</i></a></li>
     <li><a href="gifts.html#client"><b>客戶、合作廠商</b><span>12 入粉綠色禮盒，正式又好分</span><i>NT$499</i></a></li>
@@ -113,7 +113,7 @@ add('products/macadamia-tart.html','夏威夷豆塔禮盒｜台中手工伴手�
 <div><h2>一口咬下去，三層。</h2><ol><li><b>上面</b><span>整顆夏威夷豆一顆一顆排滿，不是切碎的豆子，再淋焦糖。</span></li><li><b>下層</b><span>杏仁條增加香脆，蔓越莓乾帶一點微酸，吃完不膩。</span></li><li><b>塔皮</b><span>手工做的酥脆塔殼，撐住整顆豆塔。</span></li></ol></div></section>
 <section class="wrapd"><div><h2>每一顆，都包好。</h2><p>單顆獨立包裝，約 30 克，兩三口吃完。分給同事、放進包包、帶上車，都不沾手。</p></div><figure><img src="../img/wrapped.webp" alt="單顆獨立包裝的夏威夷豆塔，透明袋上有粉色花朵" width="1104" height="644" loading="lazy"></figure></section>
 <section class="two"><div><h2>怎麼吃最好吃</h2><ul class="dots"><li>常溫吃就好，不用冰。冰過焦糖會變硬。</li><li>配無糖熱茶或黑咖啡，焦糖香更明顯。</li><li>剛從車上拿下來，先放陰涼處一下再拆。</li></ul></div>
-<div><h2>規格與保存</h2>{spec([('重量','單顆約 30 克'),('成分','夏威夷豆、杏仁、麵粉、奶油、楓糖、蔓越莓乾、雞蛋'),('過敏原','含堅果、麩質、奶、蛋。對這些過敏的人請不要食用'),('保存','常溫，放陰涼乾燥處。期限以包裝標示為準'),('出貨','下單後 3 天內出貨。24 入準備時間較長，指定日期請先聊聊')])}</div></section>
+<div><h2>規格與保存</h2>{spec([('重量','單顆約 30 克'),('成分','夏威夷豆、杏仁、麵粉、奶油、楓糖、蔓越莓乾、雞蛋'),('過敏原','含堅果、麩質、奶、蛋。對這些過敏的人請不要食用'),('保存','常溫，放陰涼乾燥處。期限以包裝標示為準'),('出貨','下單後 3 天內出貨。24 入可以預購、指定出貨日，請先聊聊')])}</div></section>
 <section class="asks"><h2>買之前常問</h2>{qa(pq('macadamia-tart')+[('可以先試吃嗎？','可以，單顆 NT$39，先買幾顆嚐嚐再決定送禮的份量。'),('不滿意怎麼辦？','保存期限內把商品寄回，直接退款。')])}<a class="go" href="../faq.html">看全部常見問題</a></section>
 {vid('macadamia-tart','一顆一顆，手工排上')}
 <section class="word slim"><blockquote><p><span>「又便宜，</span><span>還豆子滿滿。」</span></p><footer>Facebook 粉絲專頁評論節錄，2019 年 1 月</footer></blockquote><a class="go" href="../reviews.html">看更多客人的話</a></section>
@@ -141,7 +141,7 @@ add('gifts.html','送禮挑選｜台中伴手禮禮盒怎麼選｜小小花手�
 </section>
 <section class="cmp"><h2>台中伴手禮禮盒，價格一覽</h2><div class="tw"><table class="fit"><thead><tr><th>送給誰</th><th>推薦</th><th>價格</th></tr></thead><tbody><tr><th>拜訪長輩、親友</th><td>豆塔 10 入粉色提盒<small>提盒拿著好看，豆塔一顆約 30 克</small></td><td>NT$390</td></tr><tr><th>辦公室 10～20 人</th><td>單顆豆塔，一人一顆<small>每顆單獨包裝，拿了就能吃</small></td><td>NT$39 起</td></tr><tr><th>辦公室 20～40 人</th><td>杏仁船餅 40 片附禮盒<small>每片 NT$14，放茶水間自己拿</small></td><td>NT$560</td></tr><tr><th>公司送客戶</th><td>豆塔 12 入粉綠色禮盒<small>外盒正式，方便客戶帶走</small></td><td>NT$499</td></tr><tr><th>重要客戶、大型聚會</th><td>豆塔 24 入豪華提盒<small>份量最大，適合多人分享</small></td><td>NT$999</td></tr><tr><th>先試吃、婚禮小物</th><td>單顆豆塔、杏仁船餅<small>單片單顆包裝，各買幾個先嚐</small></td><td>NT$18 起</td></tr></tbody></table></div><p class="fine">價格以蝦皮賣場頁面為準。</p></section>
 <section class="when"><h2>過年什麼時候送？</h2><p class="lead">2027 年除夕是 2 月 5 日，連假 2 月 4 日到 10 日。</p><ol>
-<li><b>1 月中旬前</b><span>先下單，在備註寫上希望收到的日期</span></li><li><b>1/21～1/28</b><span>送客戶、廠商，對方還在上班</span></li><li><b>2/3 前</b><span>拜訪長輩、帶回家過年</span></li><li><b>2/11</b><span>開工第一天，帶進辦公室分</span></li></ol><a class="go" href="journal/lunar-new-year-gift-guide.html">看完整時程表</a></section>
+<li><b>1/21～1/28</b><span>送客戶、廠商，對方還在上班</span></li><li><b>2/3 前</b><span>拜訪長輩、帶回家過年</span></li><li><b>2/11</b><span>開工第一天，帶進辦公室分</span></li></ol><a class="go" href="journal/lunar-new-year-gift-guide.html">看完整時程表</a></section>
 <section class="two"><div><h2>送禮前看一眼</h2><ul class="dots"><li>平常送禮，提早 3 天下單，再加上運送時間。</li><li>一次要幾十盒，提早一週先在蝦皮聊聊。</li><li>禮盒和提盒都附好了，不用再包裝。</li><li>每顆、每片都獨立包裝，好分也乾淨。</li><li>豆塔含堅果、奶、蛋和麩質，送之前先問對方有沒有過敏。</li></ul></div><div><h2>想多看一點</h2><ul class="lk"><li><a href="journal/lunar-new-year-gift-box-guide.html">過年禮盒怎麼挑？5 個重點</a></li><li><a href="journal/how-to-choose-taichung-gift.html">挑伴手禮前先看這 4 點</a></li><li><a href="journal/year-end-corporate-gift-box.html">年終禮盒怎麼挑？送客戶的預算和份量</a></li><li><a href="journal/office-group-order-guide.html">辦公室團購點心怎麼訂？</a></li><li><a href="journal/christmas-gift-exchange-ideas.html">交換禮物 300 元送什麼？</a></li></ul></div></section>
 <section class="cta"><h2>要送很多份？</h2><a class="go" href="bulk.html">試算企業與大量訂購</a></section>
 ''')
@@ -162,7 +162,7 @@ add('bulk.html','企業與大量訂購｜年節禮盒、公司贈禮｜小小花
 <section class="two"><div><h2>送客戶，不用再包裝</h2><p>禮盒和提盒都附好了，收到就能直接送。</p></div><div><h2>發給同事，不用分裝</h2><p>每顆每片都單獨包好，放在茶水間自己拿。</p></div></section>
 <section class="steps"><h2>四步完成</h2><ol><li><b>算好</b><span>用上面的試算選盒型和份數。</span></li><li><b>聊聊</b><span>把文字貼到蝦皮聊聊。數量多，建議提早一週。</span></li><li><b>確認</b><span>我們看產能，回覆可以出貨的日期。</span></li><li><b>下單</b><span>日期談好，再到蝦皮下單付款。</span></li></ol></section>
 <section class="cmp"><h2>預算對照</h2><div class="tw"><table><thead><tr><th>份數</th><th>10 入提盒</th><th>12 入禮盒</th><th>24 入提盒</th></tr></thead><tbody>{''.join(f'<tr><th>{n} 份</th><td>NT${390*n:,}</td><td>NT${499*n:,}</td><td>NT${999*n:,}</td></tr>' for n in (5,10,20,30,50))}</tbody></table></div></section>
-<section class="asks"><h2>公司常問</h2>{qa([('一般客戶和重要客戶怎麼分？','一般客戶每份抓 NT$390 到 499，選 10 入或 12 入。重要客戶可以選 24 入豪華提盒，每份 NT$999。一家一盒，再多訂一兩盒備用。'),('過年前最晚什麼時候要訂？','過年前訂單最多，建議 1 月中旬前先聊。送客戶最好在 1 月 21 日到 28 日之間送到，對方還在上班。'),('可以先試吃嗎？','可以，豆塔單顆 NT$39，先買幾顆給同事試吃再決定。')])}<a class="go" href="journal/year-end-corporate-gift-box.html">看年終禮盒怎麼挑</a></section>
+<section class="asks"><h2>公司常問</h2>{qa([('一般客戶和重要客戶怎麼分？','一般客戶每份抓 NT$390 到 499，選 10 入或 12 入。重要客戶可以選 24 入豪華提盒，每份 NT$999。一家一盒，再多訂一兩盒備用。'),('過年前最晚什麼時候要訂？','蝦皮下單後 3 天內出貨。送客戶最好在 1 月 21 日到 28 日之間送到，對方還在上班，往回推再加上運送時間就好。'),('可以先試吃嗎？','可以，豆塔單顆 NT$39，先買幾顆給同事試吃再決定。')])}<a class="go" href="journal/year-end-corporate-gift-box.html">看年終禮盒怎麼挑</a></section>
 ''',dock=False)
 # ---------- reviews
 RV=[('夏威夷豆塔好吃 推薦','2021 年 1 月',0),('夏威夷豆塔，又便宜還豆子滿滿。土鳳梨酥，杏仁船型餅也香酥脆。','2019 年 1 月',0),('真的吃過那麼多下午茶點，這個真的超好吃的噢…','2017 年 10 月',0),('好吃又不黏牙,打開盒子就哇一聲,好多喔!吃了很脆好吃.','2017 年 3 月',0),('謝謝 #小小花手工烘焙坊 收到贈品的夏威夷塔真的很好吃','2017 年 11 月',1),('很幸運抽中了雪Q餅禮盒，好吃，小孩也喜歡，精美的禮盒包裝也很適合送禮喔！','2018 年 6 月',1),('已經收到了小小花抽獎的綜合餅乾禮盒囉~非常澎湃全家都吃得超開心的 每樣產品都非常精緻好吃哦~','2018 年 6 月',1),('小小花抽獎的蔓越莓餅乾收到了~非常的好吃，包裝也美，大朋友小朋友都愛吃','2018 年 8 月',1),('收到禮物了，光看就好吃，吃起來也真的很好吃','2017 年 5 月',1)]
@@ -173,8 +173,8 @@ add('reviews.html','客人怎麼說｜小小花手工烘焙坊','小小花 Faceb
 ''')
 # ---------- order
 add('order.html','訂購與保存｜出貨、運費、退貨｜小小花手工烘焙坊','蝦皮下單步驟、出貨時間、運費、保存方式和退貨。',ph('Ordering &amp; care','訂購與保存','從下單到打開盒子，該知道的都在這裡。')+f'''
-<section class="steps"><h2>怎麼買</h2><ol><li><b>選好點心</b><span>從這裡或蝦皮賣場挑，點按鈕會打開蝦皮。</span></li><li><b>寫備註</b><span>有想收到的日期，寫在訂單備註。</span></li><li><b>等出貨</b><span>下單後 3 天內出貨，24 入豪華提盒準備時間較長。</span></li><li><b>取貨</b><span>7-ELEVEN、萊爾富取貨，或宅配到府。</span></li></ol></section>
-<section class="two"><div><h2>運費</h2>{spec([('萊爾富取貨','NT$50'),('7-ELEVEN 取貨','NT$60'),('宅配','依重量計算')])}<p class="fine">實際運費和免運門檻，以蝦皮結帳畫面為準。</p></div><div><h2>退貨</h2><p>收到覺得不滿意，在保存期限內把商品寄回，我們直接退款。</p><p>寄回之前，先在蝦皮聊聊跟我們說一聲。</p></div></section>
+<section class="steps"><h2>怎麼買</h2><ol><li><b>選好點心</b><span>從這裡或蝦皮賣場挑，點按鈕會打開蝦皮。</span></li><li><b>寫備註</b><span>有想收到的日期，寫在訂單備註。</span></li><li><b>等出貨</b><span>下單後 3 天內出貨，24 入豪華提盒可以預購、指定出貨日。</span></li><li><b>取貨</b><span>7-ELEVEN、萊爾富取貨，或宅配到府。</span></li></ol></section>
+<section class="two"><div><h2>運費</h2>{spec([('萊爾富取貨','NT$50'),('7-ELEVEN 取貨','NT$60'),('宅配','依重量計算')])}<p class="fine">實際運費以蝦皮結帳畫面為準。</p></div><div><h2>退貨</h2><p>收到覺得不滿意，在保存期限內把商品寄回，我們直接退款。</p><p>寄回之前，先在蝦皮聊聊跟我們說一聲。</p></div></section>
 <section class="care"><h2>收到之後</h2><ol><li><b>放陰涼處</b><span>常溫就好，避開陽光、爐子旁和高溫的車內。</span></li><li><b>不要冰</b><span>豆塔冰過，焦糖會變硬。</span></li><li><b>吃多少拆多少</b><span>每顆都是獨立包裝，沒拆的繼續放盒子裡。</span></li><li><b>看日期</b><span>保存期限以包裝標示為準，早點吃最香。</span></li></ol><a class="go" href="journal/how-to-store-handmade-cookies.html">手工餅乾保存方法</a></section>
 <section class="two"><div><h2>過敏提醒</h2><p>夏威夷豆塔含堅果（夏威夷豆、杏仁）、麩質、奶、蛋。杏仁船餅含杏仁。完整成分以包裝標示為準。</p></div><div><h2>還有問題？</h2><ul class="lk"><li><a href="faq.html">看常見問題</a></li><li><a href="{SHOP}">到蝦皮聊聊</a></li><li><a href="{FB}">Facebook 私訊</a></li></ul></div></section>
 ''')
