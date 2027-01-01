@@ -44,7 +44,8 @@ def ph(cap,h1,lead='',extra=''):
 def crumbs(root,mid,cur): return f'<nav class="crumb" aria-label="目前位置"><a href="{root}index.html">首頁</a>'+''.join(f'<a href="{root}{u}">{t}</a>' for u,t in mid)+f'<span>{cur}</span></nav>\n'
 ROWS=dict(s1=1,s10=10,s12=12,s24=24)
 def stage(root,h='h2',title='夏威夷豆塔'):
-    im=lambda k,x='':f'<img data-i="{k}"{x} src="{root}img/{k}.webp" alt="" width="1000" height="860">'
+    ALT=dict(s1='單顆獨立包裝的夏威夷豆塔',s10='夏威夷豆塔 10 入粉色提盒',s12='夏威夷豆塔 12 入粉綠色禮盒',s24='夏威夷豆塔 24 入豪華提盒')
+    im=lambda k,x='':f'<img data-i="{k}"{x} src="{root}img/{k}.webp" alt="{ALT[k]}" width="1000" height="860">'
     b=lambda k,t,w,hh,on:f'<button type="button" data-k="{k}" aria-pressed="{on}"><img src="{root}img/{k}-s.webp" alt="" width="{w}" height="{hh}"><b>{t}</b></button>'
     art=lambda k,h3,p,unit,lab,pr,on='':f'<article id="{k}"{on}><h3>{h3}</h3><p>{p}</p><div class="row" data-n="{ROWS[k]}"></div>{buy(lab,pr,L[k])}<p class="unit">{unit}</p></article>'
     return f'''<section class="box" id="box" aria-label="挑一盒夏威夷豆塔">
