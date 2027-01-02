@@ -59,7 +59,7 @@ add('index.html','小小花手工烘焙坊｜台中伴手禮・夏威夷豆塔�
   <div><h2>訂購之前</h2>
   <dl>
     <div><dt>出貨</dt><dd>蝦皮下單後 3 天內出貨，可選 <span class="nb">7-ELEVEN</span> 或萊爾富取貨。</dd></div>
-    <div><dt>保存</dt><dd>常溫，放陰涼乾燥處。期限以包裝標示為準。</dd></div>
+    <div><dt>保存</dt><dd>豆塔常溫可以放 15 天。放陰涼乾燥處就好。</dd></div>
     <div><dt>退貨</dt><dd>不滿意，保存期限內寄回，直接退款。</dd></div>
   </dl><a class="go" href="order.html">訂購與保存說明</a></div>
   <div><h2>烘焙日誌</h2><ul>{''.join(f'<li><a href="journal/{u}.html">{t}</a></li>' for u,t in JL)}</ul><a class="go" href="journal.html">看全部文章</a></div>
@@ -113,7 +113,7 @@ add('products/macadamia-tart.html','夏威夷豆塔禮盒｜台中手工伴手�
 <div><h2>一口咬下去，三層。</h2><ol><li><b>上面</b><span>整顆夏威夷豆一顆一顆排滿，不是切碎的豆子，再淋焦糖。</span></li><li><b>下層</b><span>杏仁條增加香脆，蔓越莓乾帶一點微酸，吃完不膩。</span></li><li><b>塔皮</b><span>手工做的酥脆塔殼，撐住整顆豆塔。</span></li></ol></div></section>
 <section class="wrapd"><div><h2>每一顆，都包好。</h2><p>單顆獨立包裝，約 30 克，兩三口吃完。分給同事、放進包包、帶上車，都不沾手。</p></div><figure><img src="../img/wrapped.webp" alt="單顆獨立包裝的夏威夷豆塔，透明袋上有粉色花朵" width="1104" height="644" loading="lazy"></figure></section>
 <section class="two"><div><h2>怎麼吃最好吃</h2><ul class="dots"><li>常溫吃就好，不用冰。冰過焦糖會變硬。</li><li>配無糖熱茶或黑咖啡，焦糖香更明顯。</li><li>剛從車上拿下來，先放陰涼處一下再拆。</li></ul></div>
-<div><h2>規格與保存</h2>{spec([('重量','單顆約 30 克'),('成分','夏威夷豆、杏仁、麵粉、奶油、楓糖、蔓越莓乾、雞蛋'),('過敏原','含堅果、麩質、奶、蛋。對這些過敏的人請不要食用'),('保存','常溫，放陰涼乾燥處。期限以包裝標示為準'),('出貨','下單後 3 天內出貨。24 入可以預購、指定出貨日，請先聊聊')])}</div></section>
+<div><h2>規格與保存</h2>{spec([('重量','單顆約 30 克'),('成分','夏威夷豆、杏仁、麵粉、奶油、楓糖、蔓越莓乾、雞蛋'),('過敏原','含堅果、麩質、奶、蛋。對這些過敏的人請不要食用'),('保存','常溫 15 天，放陰涼乾燥處'),('出貨','下單後 3 天內出貨。24 入可以預購、指定出貨日，請先聊聊')])}</div></section>
 <section class="asks"><h2>買之前常問</h2>{qa(pq('macadamia-tart')+[('可以先試吃嗎？','可以，單顆 NT$39，先買幾顆嚐嚐再決定送禮的份量。'),('不滿意怎麼辦？','保存期限內把商品寄回，直接退款。')])}<a class="go" href="../faq.html">看全部常見問題</a></section>
 {vid('macadamia-tart','一顆一顆，手工排上')}
 <section class="word slim"><blockquote><p><span>「又便宜，</span><span>還豆子滿滿。」</span></p><footer>Facebook 粉絲專頁評論節錄，2019 年 1 月</footer></blockquote><a class="go" href="../reviews.html">看更多客人的話</a></section>
@@ -175,14 +175,14 @@ add('reviews.html','客人怎麼說｜小小花手工烘焙坊','小小花 Faceb
 add('order.html','訂購與保存｜出貨、運費、退貨｜小小花手工烘焙坊','蝦皮下單步驟、出貨時間、運費、保存方式和退貨。',ph('Ordering &amp; care','訂購與保存','從下單到打開盒子，該知道的都在這裡。')+f'''
 <section class="steps"><h2>怎麼買</h2><ol><li><b>選好點心</b><span>從這裡或蝦皮賣場挑，點按鈕會打開蝦皮。</span></li><li><b>寫備註</b><span>有想收到的日期，寫在訂單備註。</span></li><li><b>等出貨</b><span>下單後 3 天內出貨，24 入豪華提盒可以預購、指定出貨日。</span></li><li><b>取貨</b><span>7-ELEVEN、萊爾富取貨，或宅配到府。</span></li></ol></section>
 <section class="two"><div><h2>運費</h2>{spec([('萊爾富取貨','NT$50'),('7-ELEVEN 取貨','NT$60'),('宅配','依重量計算')])}<p class="fine">實際運費以蝦皮結帳畫面為準。</p></div><div><h2>退貨</h2><p>收到覺得不滿意，在保存期限內把商品寄回，我們直接退款。</p><p>寄回之前，先在蝦皮聊聊跟我們說一聲。</p></div></section>
-<section class="care"><h2>收到之後</h2><ol><li><b>放陰涼處</b><span>常溫就好，避開陽光、爐子旁和高溫的車內。</span></li><li><b>不要冰</b><span>豆塔冰過，焦糖會變硬。</span></li><li><b>吃多少拆多少</b><span>每顆都是獨立包裝，沒拆的繼續放盒子裡。</span></li><li><b>看日期</b><span>保存期限以包裝標示為準，早點吃最香。</span></li></ol><a class="go" href="journal/how-to-store-handmade-cookies.html">手工餅乾保存方法</a></section>
+<section class="care"><h2>收到之後</h2><ol><li><b>放陰涼處</b><span>常溫就好，避開陽光、爐子旁和高溫的車內。</span></li><li><b>不要冰</b><span>豆塔冰過，焦糖會變硬。</span></li><li><b>吃多少拆多少</b><span>每顆都是獨立包裝，沒拆的繼續放盒子裡。</span></li><li><b>看日期</b><span>豆塔常溫可以放 15 天，其他點心看包裝標示。</span></li></ol><a class="go" href="journal/how-to-store-handmade-cookies.html">手工餅乾保存方法</a></section>
 <section class="two"><div><h2>過敏提醒</h2><p>夏威夷豆塔含堅果（夏威夷豆、杏仁）、麩質、奶、蛋。杏仁船餅含杏仁。完整成分以包裝標示為準。</p></div><div><h2>還有問題？</h2><ul class="lk"><li><a href="faq.html">看常見問題</a></li><li><a href="{SHOP}">到蝦皮聊聊</a></li><li><a href="{FB}">Facebook 私訊</a></li></ul></div></section>
 ''')
 # ---------- faq
 OLD=dict(D['FAQ'])
 def F(*ks): return [k if isinstance(k,tuple) else (k,OLD.pop(k)) for k in ks if isinstance(k,tuple) or k in OLD]
 FQ=[('訂購與出貨',F('要去哪裡買？','下單後多久出貨？',('可以指定日期嗎？','可以指定出貨日。想晚一點再出貨，先用蝦皮聊聊問。'),'運費怎麼算？')),
-('點心與保存',F('有哪些商品？價格多少？',('夏威夷豆塔裡面有什麼？','下層是杏仁條和蔓越莓乾，上面排滿整顆夏威夷豆，再淋焦糖。單顆約 30 克。'),('可以放多久？','都是常溫保存，期限以包裝標示為準。放陰涼乾燥處，盡早吃最香。'),'牛軋餅可以放多久？',('要放冰箱嗎？','不用。冰過焦糖會變硬，餅乾也容易受潮。'),('我對堅果過敏，可以吃嗎？','不可以。夏威夷豆塔和杏仁船餅都含堅果。豆塔另外含麩質、奶、蛋。'),'杏仁船餅買多少比較划算？')),
+('點心與保存',F('有哪些商品？價格多少？',('夏威夷豆塔裡面有什麼？','下層是杏仁條和蔓越莓乾，上面排滿整顆夏威夷豆，再淋焦糖。單顆約 30 克。'),'夏威夷豆塔可以放多久？',('其他點心可以放多久？','都是常溫保存，期限以包裝標示為準。'),'牛軋餅可以放多久？',('要放冰箱嗎？','不用。冰過焦糖會變硬，餅乾也容易受潮。'),('我對堅果過敏，可以吃嗎？','不可以。夏威夷豆塔和杏仁船餅都含堅果。豆塔另外含麩質、奶、蛋。'),'杏仁船餅買多少比較划算？')),
 ('送禮',F('台中有什麼適合送禮的伴手禮？','禮盒需要另外包裝嗎？','可以先買單顆試吃嗎？','婚禮小物推薦哪一款？','過年送禮什麼時候要訂？','可以大量訂購嗎？公司贈禮、團購怎麼訂？',('公司要訂很多盒，怎麼算總價？','到<a href="bulk.html">企業訂購頁</a>選盒型、填份數，會幫你整理好要問的內容。'))),
 ('退貨與聯絡',F('收到不滿意可以退貨嗎？',('怎麼聯絡你們？','蝦皮聊聊或 Facebook 粉絲專頁私訊都可以。')))]
 FQ[0][1].extend(OLD.items())  # build.py 新增的問題還沒分類時，先放這一組
