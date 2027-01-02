@@ -140,3 +140,5 @@ table.fit{min-width:0;table-layout:fixed}.fit th,.fit td{white-space:normal!impo
 /* 隱私說明 */
 .end small .pv{margin-left:1.4em;text-underline-offset:4px;text-decoration:underline;text-decoration-thickness:1px}button.go{border:0;color:inherit;font-family:inherit;cursor:pointer;margin:10px 0 4px}
 .pvp main p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.pvp .dots+p{margin-top:22px}.pvp .asks .qa{border:0}.pvp .asks .fine{margin-top:14px}
+
+.word .rate{margin:0 0 26px;font-size:15px;line-height:1.7;opacity:.9}.word .rate small{display:block;font-size:13px;opacity:.8}
