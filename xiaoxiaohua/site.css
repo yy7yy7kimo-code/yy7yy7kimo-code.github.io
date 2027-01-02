@@ -294,3 +294,6 @@ table.fit{min-width:0;table-layout:fixed}.fit th,.fit td{white-space:normal!impo
 .pvp main p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.pvp .dots+p{margin-top:22px}.pvp .asks .qa{border:0}.pvp .asks .fine{margin-top:14px}
 
 .word .rate{margin:0 0 26px;font-size:15px;line-height:1.7;opacity:.9}.word .rate small{display:block;font-size:13px;opacity:.8}
+/* 評價放在 10 入購買按鈕下面；文章結尾的單顆入口 */
+.unit .rt{display:block;font-weight:500;font-size:15px;line-height:1.7;color:var(--ink)}.unit .rt small{font-weight:400;font-size:13px;color:var(--soft)}
+.post-body .try{margin:16px 0 0;font-size:16px}.post-body .try a{display:inline-block;padding:8px 0}

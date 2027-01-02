@@ -34,6 +34,7 @@ def render(g):
     SITE,OUT,base,arts=g['SITE'],g['OUT'],g['pages'],g['ARTICLES']
     img=lambda n:f'img/{PIC[n]}.webp' if n in PIC else 'images/'+n
     sty=lambda n:'background:#F7E3E1'+(';object-fit:contain' if PIC.get(n,'')[:2] in ('s1','s2') else '')
+    TRY=lib.L['s1']  # 文章結尾的小入口：單顆豆塔
     for a in arts:
         s=base[f"journal/{a['slug']}.html"];b=g['render_body'](a['body'])
         b=b.replace('<div class="cmp-scroll">','<div class="tw">').replace(' class="post-table"','')
@@ -43,7 +44,7 @@ def render(g):
         # 文章是 Google 帶人進來最多的地方：放一行直接到蝦皮商品頁的連結（售完的不放）
         ps=[q for q in g['mentions'](a) if not q.get('soldout')]
         direct='<p class="post-direct">文中提到的點心，直接到蝦皮：'+'、'.join(f'<a href="{q.get("buy") or q["options"][0][2]}">{q["name"]}</a>' for q in ps)+'</p>' if ps else ''
-        add(f"journal/{a['slug']}.html",'','',crumbs('../',[('journal.html','烘焙日誌')],'文章')+f'<article class="post"><h1>{a["title"]}</h1><p class="post-lead">{a["desc"]}</p><p class="post-date">{date}</p>{direct}<figure class="post-photo"><img src="../{img(a["img"])}" alt="{a.get("img_alt",g["alt_of"](a["img"],a["title"]))}" width="800" height="600" style="{sty(a["img"])}" fetchpriority="high"></figure><div class="post-body">{b}{buy("挑一盒夏威夷豆塔",390,"../index.html#box").replace("</b>"," 起</b>")}</div></article>'+more,cur='journal.html')
+        add(f"journal/{a['slug']}.html",'','',crumbs('../',[('journal.html','烘焙日誌')],'文章')+f'<article class="post"><h1>{a["title"]}</h1><p class="post-lead">{a["desc"]}</p><p class="post-date">{date}</p>{direct}<figure class="post-photo"><img src="../{img(a["img"])}" alt="{a.get("img_alt",g["alt_of"](a["img"],a["title"]))}" width="800" height="600" style="{sty(a["img"])}" fetchpriority="high"></figure><div class="post-body">{b}{buy("挑一盒夏威夷豆塔",390,"../index.html#box").replace("</b>"," 起</b>")}<p class="try">還沒吃過？<a href="{TRY}">先買單顆嚐嚐，NT$39</a></p></div></article>'+more,cur='journal.html')
     add('journal.html','','',ph('Journal','烘焙日誌','送禮怎麼挑、團購怎麼算、點心怎麼放才香。')+'<section class="jl"><ul class="arts">'+''.join(f'<li><a href="journal/{a["slug"]}.html"><img src="{img(a["img"])}" alt="" width="800" height="600" style="{sty(a["img"])}"><b>{a["title"]}<span>{int(a["date"][:4])} 年 {int(a["date"][5:7])} 月 {int(a["date"][8:])} 日</span></b></a></li>' for a in arts)+'</ul></section>')
     # 新增的三頁，用同一個 head() 產生搜尋和分享標記
     NEW={'bulk.html':('企業與大量訂購｜年節禮盒、公司贈禮、團購｜小小花手工烘焙坊','公司贈禮、團購、婚禮小物大量訂購：夏威夷豆塔禮盒 10 入 NT$390、12 入 NT$499、24 入 NT$999。選盒型、填份數，總價和詢問內容一次整理好。','企業與大量訂購'),
